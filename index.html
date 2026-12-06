@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Macapá · da granja à sua mesa</title>
+  <meta name="description" content="Frango Macapá, Ovos Macapá e Macapá Alimentos: a história e os empreendimentos de uma família de Princesa Isabel, na Paraíba, desde 2013.">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+  <meta name="theme-color" content="#0f4a44">
+  <link rel="modulepreload" href="vendor/three.module.js">
+  <link rel="modulepreload" href="vendor/three.core.js">
+  <link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js">
+  <link rel="preload" href="assets/cartela-15-ovos.glb" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@700;800;900&family=Anton&family=Space+Mono&family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="granja/granja.css?v=95">
+</head>
+<body>
+
+<div class="carga" id="carga" role="status" aria-live="polite">
+  <img src="assets/logo-ovos.webp" alt="Ovos Macapá">
+  <div class="carga__barra"><i></i></div>
+  <p>preparando a bandeja <span class="carga__pct">0%</span></p>
+</div>
+<noscript><style>.carga{display:none}body:not(.pronto){overflow:auto}</style></noscript>
+
+<nav class="topo" aria-label="Principal">
+  <button class="topo__burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <a class="topo__marca" href="#inicio" aria-label="Macapá, início"><img src="assets/logo-macapa-nav.webp" alt="macapá" width="900" height="284"></a>
+  <a class="topo__zap" href="https://wa.me/5583996326001?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Macap%C3%A1." target="_blank" rel="noopener"><span class="topo__zap-pre">Pedir no </span>WhatsApp</a>
+</nav>
+<div class="menu" id="menu" aria-hidden="true" inert>
+  <ul class="menu__links">
+    <li><a href="#inicio"><small>01</small>Início</a></li>
+    <li><a href="#aquarela"><small>02</small>A granja</a></li>
+    <li><a href="#historia"><small>03</small>História</a></li>
+    <li><a href="#empreendimentos"><small>04</small>Empreendimentos</a></li>
+    <li><a href="#mesa"><small>05</small>Da granja à mesa</a></li>
+    <li><a href="#contato"><small>06</small>Contato</a></li>
+  </ul>
+  <img class="menu__logo" src="assets/logo-ovos.webp" alt="" aria-hidden="true">
+  <canvas class="menu__cartela" aria-hidden="true"></canvas>
+  <div class="menu__info">
+    <p>Princesa Isabel · Paraíba<br>Desde 2013</p>
+    <p><a href="https://wa.me/5583996326001?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Macap%C3%A1." target="_blank" rel="noopener">Falar no WhatsApp</a><br>Macapá é daqui. É da gente.</p>
+  </div>
+</div>
+
+<!-- 1 · ABERTURA: a gema sobe e enche a tela -->
+<header class="hero" id="inicio" data-pin>
+  <div class="pin">
+    <p class="script hero__selo">desde 2013 · Princesa Isabel, Paraíba</p>
+    <h1 class="hero__titulo">
+      <span class="linha"><span>Da granja</span></span>
+      <span class="linha"><span>à sua <em>mesa.</em></span></span>
+    </h1>
+    <svg class="hero__rabisco" viewBox="0 0 420 40" aria-hidden="true"><path d="M4 28 C 70 6, 130 36, 200 16 S 340 6, 416 24" /></svg>
+    <img class="flutua flutua--a" src="assets/logo-frango.webp" alt="Frango Macapá">
+    <img class="flutua flutua--b" src="assets/logo-ovos.webp" alt="Ovos Macapá">
+    <p class="hero__rolar">role para ver a nossa história</p>
+    <canvas class="hero__bandeja" aria-hidden="true"></canvas>
+    <div class="gema" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="onda" d="M0 60 C 180 0, 360 120, 540 60 S 900 0, 1080 60 S 1260 100, 1440 50 L1440 120 L0 120Z"/></svg>
+      <div class="gema__miolo"></div>
+    </div>
+  </div>
+</header>
+
+<!-- 1d · NOSSA CULTURA: letras gigantes centralizadas com a pintura deslizando por dentro (referência: b-egg.farm, "Ways of using") -->
+<section class="usos" id="usos" aria-label="O cuidado começa lá na origem. Macapá é daqui, é da gente.">
+  <div class="usos__miolo">
+    <p class="usos__script" aria-hidden="true">nossa cultura</p>
+    <h2 class="usos__titulo"><span class="usos__letras">O cuidado começa<br>lá na origem <i class="usos__ponto"></i><br>Macapá é daqui <i class="usos__ponto usos__ponto--b"></i><br>é da gente <i class="usos__ponto"></i></span></h2>
+    <div class="usos__rodape">
+      <p>Da granja à mesa, a gente cuida de cada passo como quem cuida da família: do sertão da Paraíba para a sua casa, com orgulho de ser nordestino e preço que cabe no bolso.</p>
+      <a class="usos__botao" href="#historia">Conhecer nossa história</a>
+    </div>
+  </div>
+  <div class="usos__ovos" data-usos3d>
+    <div class="pin">
+      <canvas aria-hidden="true"></canvas>
+      <article class="usos__desc on" data-lado="d"><span class="usos__n">01</span><h3>Da granja à mesa</h3><p>Cada ovo sai do nosso galpão direto para a sua mesa. A gente acompanha cada passo, porque quem come é gente que a gente conhece.</p></article><article class="usos__desc" data-lado="e"><span class="usos__n">02</span><h3>O cuidado começa lá na origem</h3><p>Galinhas bem cuidadas, ração balanceada, vacina e água de qualidade. Qualidade não se improvisa: ela nasce no começo.</p></article><article class="usos__desc" data-lado="d"><span class="usos__n">03</span><h3>Macapá é daqui, é da gente</h3><p>Nascemos em Princesa Isabel, no sertão da Paraíba. É daqui que a gente parte, e é para cá que a gente sempre volta.</p></article><article class="usos__desc" data-lado="e"><span class="usos__n">04</span><h3>Família, fé e orgulho nordestino</h3><p>Uma empresa de família que cresce junto da comunidade: no São João, na mesa de domingo, no balcão da loja.</p></article>
+      <p class="usos__leg usos__leg--c"><b>Pronta para a sua mesa</b><span>bandeja com 15 ovos</span></p>
+      <p class="usos__leg usos__leg--e"><b>Ovos brancos</b><span>bandeja com 15 ovos</span></p>
+      <p class="usos__leg usos__leg--d"><b>Ovos vermelhos</b><span>bandeja com 15 ovos</span></p>
+      <div class="usos__pts" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1b · ABERTURA EM AQUARELA: a rolagem conduz três vídeos de transição encadeados (sol → bois → galinha → granja); o quadro final de cada um é o inicial do próximo. Só as passagens, sem efeitos. -->
+<section class="aquarela" id="aquarela" aria-label="A granja em aquarela">
+  <div class="pin">
+    <header class="aq__cab">
+      <p class="script">antes da história</p>
+      <h2>o Nordeste que <em>cria</em> a Macapá</h2>
+    </header>
+    <div class="aq__palco">
+      <video class="aq__v" muted playsinline preload="none" poster="assets/aquarela/sol.webp" data-src="assets/aquarela/t1-sol-bois.mp4" data-dur="8" aria-hidden="true" tabindex="-1"></video>
+      <video class="aq__v" muted playsinline preload="none" poster="assets/aquarela/bois.webp" data-src="assets/aquarela/t2-bois-galinha.mp4" data-dur="8" aria-hidden="true" tabindex="-1"></video>
+      <video class="aq__v" muted playsinline preload="none" poster="assets/aquarela/galinha.webp" data-src="assets/aquarela/t3-galinha-granja.mp4" data-dur="8" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="aq__legendas" aria-live="polite">
+      <p class="aq__leg on" data-de="0" data-ate="5.2"><b>O sol do Nordeste</b><span>Tudo começa cedo, no sertão da Paraíba.</span></p>
+      <p class="aq__leg" data-de="5.2" data-ate="13"><b>Os bois da família</b><span>O gado do confinamento Macapá, no curral.</span></p>
+      <p class="aq__leg" data-de="13" data-ate="21"><b>As poedeiras</b><span>Elas dão o ovo que chega à sua mesa.</span></p>
+      <p class="aq__leg" data-de="21" data-ate="25"><b>A granja</b><span>Do galpão para a mesa de quem a gente conhece.</span></p>
+    </div>
+    <div class="aq__logos"><img src="assets/logo-frango.webp" alt="Frango Macapá"><img src="assets/logo-ovos.webp" alt="Ovos Macapá"></div>
+    <div class="aq__pontos" aria-hidden="true"><i class="aq__ponto on"></i><i class="aq__ponto"></i><i class="aq__ponto"></i><i class="aq__ponto"></i></div>
+  </div>
+</section>
+
+<!-- 1c · VALOR NUTRICIONAL: onda creme na entrada, letras centralizadas, imagem passando por trás (referência: b-egg.farm) -->
+<section class="nutri" id="nutri" aria-label="Valor nutricional do ovo">
+  <svg class="nutri__onda" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0,170 L0,84 C70,26 150,120 250,78 C370,26 440,2 560,56 C690,112 750,26 870,38 C990,50 1050,122 1170,80 C1290,36 1370,70 1440,24 L1440,170 Z" fill="currentColor"/></svg>
+  <img class="nutri__fundo" src="assets/aquarela/granja.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="nutri__miolo">
+    <p class="script nutri__kicker">dentro de cada ovo</p>
+    <h2 class="nutri__titulo">valor<br>nutricional</h2>
+    <p class="nutri__energia"><b>599</b><i>kJ</i><span>•</span><b>143</b><i>kcal</i></p>
+    <ul class="nutri__tab"><li>Gorduras — 9,5 g</li><li>Carboidratos — 0,7 g</li><li>Proteínas — 12,6 g</li></ul>
+    <ul class="nutri__pilulas" aria-label="Vitaminas e minerais"><li class="nutri__p" style="--r:-9deg;--v:0.35"><span>Colina</span></li><li class="nutri__p nutri__p--c" style="--r:6deg;--v:0.47"><span>B12</span></li><li class="nutri__p" style="--r:11deg;--v:0.59"><span>Selênio</span></li><li class="nutri__p nutri__p--c" style="--r:-7deg;--v:0.71"><span>B2</span></li><li class="nutri__p" style="--r:-5deg;--v:0.83"><span>Fósforo</span></li><li class="nutri__p" style="--r:8deg;--v:0.35"><span>Vitamina D</span></li><li class="nutri__p" style="--r:-12deg;--v:0.47"><span>Ferro</span></li><li class="nutri__p nutri__p--c" style="--r:9deg;--v:0.59"><span>B5</span></li><li class="nutri__p" style="--r:5deg;--v:0.71"><span>Zinco</span></li><li class="nutri__p" style="--r:-8deg;--v:0.83"><span>Vitamina A</span></li><li class="nutri__p nutri__p--c" style="--r:-10deg;--v:0.35"><span>B6</span></li><li class="nutri__p" style="--r:10deg;--v:0.47"><span>Folato</span></li><li class="nutri__p" style="--r:-6deg;--v:0.59"><span>Vitamina E</span></li><li class="nutri__p" style="--r:7deg;--v:0.71"><span>Iodo</span></li></ul>
+    <p class="nutri__nota">Valores médios para 100 g de ovo de galinha (referência USDA). O rótulo da bandeja vale para o produto.</p>
+  </div>
+</section>
+
+
+<!-- 2 · HISTÓRIA: linha do tempo presa à tela -->
+<section class="historia" id="historia" data-pin data-passos="5">
+  <div class="pin">
+    <div class="historia__ano" aria-live="polite">
+      <span class="ano" data-ano>2013</span>
+    </div>
+    <ol class="historia__passos">
+      <li class="passo">
+        <h2>Tudo começou com uma granja.</h2>
+        <p>Em 2013 nasce o Frango Macapá, em Princesa Isabel, no sertão da Paraíba. Uma família, galinhas bem cuidadas e uma ideia simples: o cuidado começa lá na origem.</p>
+      </li>
+      <li class="passo">
+        <h2>Os ovos ganham casa própria.</h2>
+        <p>No Sítio Cedro, na zona rural, a postura comercial de ovos brancos e vermelhos. Os ovos são selecionados, classificados e embalados, cada bandeja com o seu rótulo.</p>
+      </li>
+      <li class="passo">
+        <h2>Do sertão para mais de 5 estados.</h2>
+        <p>A mesma qualidade viaja de caminhão. Entrega no mesmo dia em Princesa Isabel e região, e clientes em mais de 5 estados.</p>
+      </li>
+      <li class="passo">
+        <h2>A granja abre uma loja.</h2>
+        <p>Nasce a Macapá Alimentos, na Praça Epitácio Pessoa: carnes no atacado e varejo, frango, ovos, peixes, espetinhos e bebidas. O boi vem do confinamento da própria família.</p>
+      </li>
+      <li class="passo">
+        <h2>Novembro de 2026: casa nova.</h2>
+        <p>Um espaço mais amplo, uma nova estrutura e a mesma qualidade de sempre. A loja está de cara nova.</p>
+      </li>
+    </ol>
+    <div class="historia__barra"><i data-barra></i></div>
+  </div>
+</section>
+
+<!-- 3 · EMPREENDIMENTOS: um capítulo por marca, cada um com o seu vídeo -->
+<section class="empre" id="empreendimentos">
+  <header class="empre__cab">
+    <p class="script">três marcas, uma só família</p>
+    <h2>Os empreendimentos <br>da Macapá</h2>
+  </header>
+
+  <!-- a maquete 3D abre; a câmera entra no salão e passa pelas imagens do interior (conduzido pela rolagem) -->
+  <section class="loja" id="loja" aria-label="Macapá Alimentos, a loja nova: da maquete 3D ao interior">
+    <div class="loja__pin">
+      <iframe class="loja__3d" src="loja.html?embed&v=12" title="Maquete 3D da Macapá Alimentos: a câmera entra na loja" loading="lazy" tabindex="-1"></iframe>
+      <div class="loja__palco">
+        <figure class="loja__cena" data-nome="Ilha e letreiro" data-sub="Freezers em ilha e a marca na parede turquesa"><img src="assets/interior/ilha.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Ilha de freezers com cestas na ponta e letreiro Macapá na parede turquesa."></figure>
+        <figure class="loja__cena" data-nome="Mercearia" data-sub="Gôndolas de produtos ao lado do expositor refrigerado"><img src="assets/interior/mercearia.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Gôndola de produtos diante do expositor refrigerado, ao lado da árvore com laços vermelhos."></figure>
+        <figure class="loja__cena" data-nome="Açougue" data-sub="Frango, suínos e cortes bovinos no balcão"><img src="assets/interior/acougue.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Corredor dos freezers voltado para o balcão de carnes e o painel de frango, suínos e cortes bovinos."></figure>
+        <figure class="loja__cena" data-nome="Caixas" data-sub="Entrada envidraçada, geladeira e salgadinhos"><img src="assets/interior/caixas.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Caixas junto à entrada envidraçada, com geladeira vermelha e prateleira de salgadinhos."></figure>
+      </div>
+      <div class="loja__tunel" aria-hidden="true"></div>
+
+      <div class="loja__intro">
+        <img class="loja__folhas" src="assets/folhas.svg" alt="">
+        <h3>Macapá Alimentos, a loja nova.</h3>
+        <p>A nossa maquete 3D: o prédio fechado e o salão por dentro. Role para a câmera entrar na loja.</p>
+      </div>
+      <div class="canto-logo canto-logo--loja"><img src="assets/logo-loja.webp" alt="Macapá Alimentos" width="627" height="640"></div>
+      <p class="loja__legenda" aria-hidden="true"><b data-nome></b><small data-sub></small></p>
+      <div class="loja__fim">
+        <a class="btn" href="https://wa.me/5583999260792?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20Macap%C3%A1%20Alimentos." target="_blank" rel="noopener">Falar com a loja</a>
+        <a class="btn btn--vazio" href="loja.html?vista=interior">Explorar em 3D</a>
+      </div>
+      <div class="loja__pts" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- ovos: da entrada da granja ao rótulo, as imagens passam com a rolagem, em tela cheia (mesmo jeito da loja) -->
+  <section class="loja loja--ovos" id="ovos-seq" aria-label="Ovos Macapá: da entrada da granja à bandeja com rótulo">
+    <div class="loja__pin">
+      <div class="loja__palco">
+        <figure class="loja__cena" data-nome="Entrada da granja" data-sub="O Sítio Cedro, onde as poedeiras vivem"><img src="assets/ovos-ia/01-entrada-granja.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Galpão comprido de telhado de zinco e terra vermelha, na entrada da granja."></figure>
+        <figure class="loja__cena" data-nome="Aviário" data-sub="Galpão arejado, com corredor central"><img src="assets/ovos-ia/02-aviario.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Corredor central do aviário, com gaiolas em andares dos dois lados."></figure>
+        <figure class="loja__cena" data-nome="Poedeiras" data-sub="Alimentação balanceada e vacinação em dia"><img src="assets/ovos-ia/03-galinhas-gaiolas.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Galinhas poedeiras vermelhas nas gaiolas, junto ao comedouro de ração."></figure>
+        <figure class="loja__cena" data-nome="Classificação" data-sub="Os ovos seguem pela esteira"><img src="assets/ovos-ia/04-esteira-azul.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Ovos marrons espalhados sobre a esteira azul da classificação."></figure>
+        <figure class="loja__cena" data-nome="Seleção" data-sub="Rolos que conduzem e separam por tamanho"><img src="assets/ovos-ia/05-rolos-azuis.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Ovos sobre rolos azuis ao lado da máquina de aço inox."></figure>
+        <figure class="loja__cena" data-nome="Bandejas" data-sub="Ovos selecionados na bandeja de papelão"><img src="assets/ovos-ia/06-bandeja-ovos.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Bandeja verde de papelão cheia de ovos marrons sobre a esteira azul."></figure>
+      </div>
+      <div class="loja__tunel" aria-hidden="true"></div>
+
+      <div class="loja__intro">
+        <h3>Ovos brancos e vermelhos, com rótulo.</h3>
+        <p>Postura comercial no Sítio Cedro. Selecionados, classificados por tamanho e embalados no CPO, cada bandeja leva classificação, validade, lote e procedência.</p>
+        <ul class="selos"><li>Brancos</li><li>Vermelhos</li><li>Rastreáveis</li></ul>
+      </div>
+      <div class="aq__logos"><img src="assets/logo-ovos.webp" alt="Ovos Macapá"></div>
+      <p class="loja__legenda" aria-hidden="true"><b data-nome></b><small data-sub></small></p>
+      <div class="loja__fim">
+        <a class="btn" href="https://wa.me/5583996326001?text=Ol%C3%A1!%20Quero%20saber%20sobre%20os%20ovos%20Macap%C3%A1." target="_blank" rel="noopener">Falar sobre ovos</a>
+      </div>
+      <div class="loja__pts" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <article class="cap cap--frango" data-cap>
+    <div class="cap__pin">
+      <div class="cap__texto">
+        <img class="cap__logo" src="assets/logo-frango.webp" alt="Frango Macapá">
+        <h3>Frango vivo, abatido ou congelado.</h3>
+        <p>A granja que deu origem a tudo. Ração balanceada, vacina em dia, água de qualidade e bem-estar animal: o frango chega à mesa com a origem conhecida.</p>
+        <ul class="selos"><li>Frango vivo</li><li>Frango abatido</li><li>Congelado</li></ul>
+        <a class="btn" href="https://wa.me/5583996420807?text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20frango%20Macap%C3%A1." target="_blank" rel="noopener">Falar sobre frango</a>
+      </div>
+      <figure class="tela tela--3d" data-frango3d role="img" aria-label="Frango cru em 3D dividido nos cortes (inteiro, sem as asas, coxa com sobrecoxa, coxa e asa) e a bandeja de frango já fatiado">
+        <canvas aria-hidden="true"></canvas>
+      </figure>
+    </div>
+  </article>
+
+</section>
+
+
+<!-- 4 · DA GRANJA À MESA: trilho horizontal, o ovo rola -->
+<section class="mesa" id="mesa" data-pin>
+  <div class="pin">
+    <header class="mesa__cab">
+      <p class="script">o caminho do ovo e do frango</p>
+      <h2>Da granja à sua mesa, em 5 passos</h2>
+    </header>
+    <div class="trilho" data-trilho>
+      <article class="etapa"><div class="etapa__topo"><b>1</b><img class="icone-etapa" src="assets/icones-etapas/galinha.svg" width="64" height="64" alt=""></div><h3>Galinha bem cuidada</h3><p>Ração balanceada, vacina em dia e água de qualidade.</p></article>
+      <article class="etapa"><div class="etapa__topo"><b>2</b><img class="icone-etapa" src="assets/icones-etapas/coleta.svg" width="64" height="64" alt=""></div><h3>Coleta no Sítio Cedro</h3><p>Os ovos saem da postura comercial, na zona rural.</p></article>
+      <article class="etapa"><div class="etapa__topo"><b>3</b><img class="icone-etapa" src="assets/icones-etapas/rotulo.svg" width="64" height="64" alt=""></div><h3>CPO: seleção e rótulo</h3><p>Classificação por tamanho, embalagem e rótulo de rastreabilidade.</p></article>
+      <article class="etapa"><div class="etapa__topo"><b>4</b><img class="icone-etapa" src="assets/icones-etapas/caminhao.svg" width="64" height="64" alt=""></div><h3>Caminhão</h3><p>Entrega no mesmo dia na região e viagem para mais de 5 estados.</p></article>
+      <article class="etapa"><div class="etapa__topo"><b>5</b><img class="icone-etapa" src="assets/icones-etapas/loja.svg" width="64" height="64" alt=""></div><h3>Loja e sua mesa</h3><p>Na Praça Epitácio Pessoa ou em casa, com a origem conhecida.</p></article>
+    </div>
+    <div class="chao"><span class="ovo-rola" data-ovo></span></div>
+  </div>
+</section>
+
+<!-- 5 · QUALIDADE: a bandeja e o rótulo -->
+<section class="rotulo">
+  <div class="rotulo__texto">
+    <p class="script">cada bandeja tem uma história</p>
+    <h2>Ovo bom <br>tem origem no rótulo.</h2>
+    <p>Todo ovo Macapá é selecionado, classificado e embalado. No rótulo você confere o tamanho, a validade, o lote e de onde ele veio.</p>
+  </div>
+  <div class="bandeja">
+    <canvas class="bandeja__3d" aria-label="Cartela 3D com 30 ovos Jumbo Ovos Macapá" role="img"></canvas>
+    <img class="bandeja__foto" src="assets/cartela-30-ovos-jumbo.webp" width="1080" height="760" alt="Cartela com 30 ovos vermelhos Jumbo, Ovos Macapá" loading="lazy">
+  </div>
+  <div class="classif rev" style="--e:#fff">
+    <h3 class="classif__tit">Nova classificação dos ovos de acordo com a <em>portaria SDA nº 764</em></h3>
+    <ul class="classif__ovos">
+      <li style="--i:0;--k:1"><span class="classif__ovo" aria-hidden="true"></span><b>Pequeno</b><small>menor que 47,99g</small></li>
+      <li style="--i:1;--k:1.12"><span class="classif__ovo" aria-hidden="true"></span><b>Grande</b><small>48g a 57,99g</small></li>
+      <li style="--i:2;--k:1.24"><span class="classif__ovo" aria-hidden="true"></span><b>Extra</b><small>58g a 67,99g</small></li>
+      <li style="--i:3;--k:1.36"><span class="classif__ovo" aria-hidden="true"></span><b>Jumbo</b><small>acima de 68g</small></li>
+    </ul>
+    <img class="classif__logo" src="assets/logo-ovos.webp" alt="Ovos Macapá">
+  </div>
+</section>
+
+<!-- 6b · SÓ O MELHOR: ovos 3D passando com a rolagem (inspirada no b-egg.farm) -->
+<section class="ovos3d" id="ovos" data-pin data-ovos3d>
+  <div class="pin">
+    <canvas aria-hidden="true"></canvas>
+    <div class="ovos3d__txt">
+      <span class="script s1">só</span>
+      <h2>o melhor<br>do melhor</h2>
+      <span class="script s2">venha para a Macapá</span>
+      <p>Nossos ovos são selecionados com cuidado. O controle de qualidade é um dos pontos a que mais damos atenção.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CONTATO -->
+<section class="contato" id="contato">
+  <div class="contato__col">
+    <p class="script">venha conversar</p>
+    <h2>Fale com a Macapá</h2>
+    <a class="zap" href="https://wa.me/5583999260792" target="_blank" rel="noopener"><b>Loja</b><span>(83) 99926-0792</span></a>
+    <a class="zap" href="https://wa.me/5583996326001" target="_blank" rel="noopener"><b>Ovos</b><span>(83) 99632-6001</span></a>
+    <a class="zap" href="https://wa.me/5583996420807" target="_blank" rel="noopener"><b>Frango</b><span>(83) 99642-0807</span></a>
+    <a class="zap" href="https://wa.me/5583999022899" target="_blank" rel="noopener"><b>Parcerias</b><span>(83) 99902-2899</span></a>
+    <p class="contato__faixa"><span class="faixa"><span class="faixa__lema" style="border:0;padding:0">Macapá é daqui,<span>É DA GENTE!</span></span></span></p>
+  </div>
+  <div class="contato__col contato__col--info">
+    <h3>Loja</h3>
+    <p>Praça Epitácio Pessoa, 130, Centro<br>Princesa Isabel/PB · CEP 58755-000</p>
+    <p>Seg a qui: 7h às 12h e 13h às 17h<br>Sex e sáb: 7h às 17h<br>Dom: 8h às 12h</p>
+    <h3>Granja de ovos</h3>
+    <p>Seg a sex: 6h às 18h<br>Sáb: 6h às 16h<br>Dom: 6h às 12h</p>
+    <p><a href="https://www.instagram.com/macapaalimentos/" target="_blank" rel="noopener">@macapaalimentos</a> · <a href="https://www.instagram.com/frangoeovosmacapa/" target="_blank" rel="noopener">@frangoeovosmacapa</a></p>
+  </div>
+</section>
+
+<footer class="rodape">
+  <img src="assets/logo-frango.webp" alt="Frango Macapá"><img src="assets/logo-ovos.webp" alt="Ovos Macapá">
+  <p>Macapá é daqui. É da gente. · <a href="loja.html">ver a loja em 3D</a></p>
+</footer>
+
+<script src="granja/granja.js?v=7"></script>
+<script src="granja/loja.js?v=6"></script>
+<script src="granja/ovos.js?v=2"></script>
+<script type="module" src="granja/bandeja3d.js?v=5"></script>
+<script type="module" src="granja/menu3d.js?v=3"></script>
+<script type="module" src="granja/jumbo3d.js?v=2"></script>
+<script src="granja/aquarela.js?v=6"></script>
+<script src="granja/nutri.js?v=2"></script>
+<script src="granja/usos.js?v=1"></script>
+<script type="module" src="granja/usos3d.js?v=8"></script>
+<script type="module" src="granja/frango3d.js?v=24"></script>
+<script type="module" src="granja/ovos3d.js"></script>
+</body>
+</html>

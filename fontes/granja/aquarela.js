@@ -1,0 +1,89 @@
+// Macapá · abertura em aquarela: a rolagem conduz três vídeos de transição encadeados (o quadro final de cada um é o inicial do próximo).
+// Só as passagens: nenhum efeito por cima. Lê do HTML: data-dur (s) e data-src em cada .aq__v; data-de / data-ate (s da linha do tempo) em cada .aq__leg.
+(() => {
+  const sec = document.getElementById('aquarela');
+  if (!sec) return;
+  const pin = sec.querySelector('.pin');
+  const videos = [...sec.querySelectorAll('.aq__v')];
+  const legs = [...sec.querySelectorAll('.aq__leg')];
+  const pontos = [...sec.querySelectorAll('.aq__ponto')];
+  if (!videos.length) return;
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const inicio = [], dur = [];
+  let total = 0;
+  videos.forEach((v, k) => {
+    const d = parseFloat(v.dataset.dur) || 0;
+    inicio.push(total); dur.push(d); total += d;
+    v.style.zIndex = k;
+  });
+  sec.style.setProperty('--total', total);
+
+  let alvo = 0, atual = 0, ativo = 0, dentro = false, rodando = false, beatAtivo = -1;
+
+  function medir() {
+    const r = sec.getBoundingClientRect();
+    const max = r.height - pin.offsetHeight;
+    alvo = max > 0 ? clamp(-r.top / max) : 0;
+  }
+  addEventListener('scroll', medir, { passive: true });
+  addEventListener('resize', medir);
+
+  // baixa só o clipe atual e o seguinte
+  function garantir() {
+    videos.forEach((v, k) => {
+      if (k > ativo + 1 || v.getAttribute('src')) return;
+      v.preload = 'auto';
+      v.setAttribute('src', v.dataset.src);
+      v.load();
+    });
+  }
+
+  // pede um quadro novo só quando mudou o bastante e o anterior já foi decodificado
+  function buscar(v, t) {
+    if (!v.getAttribute('src') || v.readyState < 1 || v.seeking) return;
+    if (Math.abs(v.currentTime - t) > 1 / 48) v.currentTime = t;
+  }
+
+  function mostrarBeat(i) {
+    if (i === beatAtivo) return;
+    beatAtivo = i;
+    legs.forEach((l, k) => l.classList.toggle('on', k === i));
+    pontos.forEach((d, k) => d.classList.toggle('on', k === i));
+  }
+
+  function passo() {
+    if (!dentro) { rodando = false; return; }
+    atual += (alvo - atual) * 0.14;                       // o vídeo persegue a rolagem em vez de pular junto com ela
+    if (Math.abs(alvo - atual) < 0.0003) atual = alvo;
+    const t = atual * total;
+
+    let i = 0;
+    for (let k = videos.length - 1; k >= 0; k--) if (t >= inicio[k]) { i = k; break; }
+    if (i !== ativo) { ativo = i; garantir(); }
+
+    videos.forEach((v, k) => {
+      // o clipe anterior fica por baixo: se o novo atrasar um quadro, não há piscada
+      v.classList.toggle('is-on', k === ativo || k === ativo - 1);
+      const fim = Math.max(0, Math.min(dur[k], v.duration || dur[k]) - 0.04);
+      if (k === ativo) buscar(v, clamp(t - inicio[k], 0, fim));
+      else if (k === ativo - 1) buscar(v, fim);
+      else if (k === ativo + 1) buscar(v, 0);
+    });
+
+    let b = legs.findIndex((l) => t >= parseFloat(l.dataset.de) && t < parseFloat(l.dataset.ate));
+    if (b < 0) b = beatAtivo < 0 ? 0 : beatAtivo;
+    mostrarBeat(b);
+    requestAnimationFrame(passo);
+  }
+
+  function ligar() {
+    if (rodando) return;
+    rodando = true; medir(); requestAnimationFrame(passo);
+  }
+
+  videos.forEach((v) => { v.muted = true; v.pause(); });
+  new IntersectionObserver((e) => { if (e[0].isIntersecting) garantir(); }, { rootMargin: '100% 0px' }).observe(sec);
+  new IntersectionObserver((e) => { dentro = e[0].isIntersecting; if (dentro) ligar(); }).observe(sec);
+  medir();
+})();

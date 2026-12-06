@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Macapá Alimentos · Loja 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="loja.html" aria-label="Macapá Alimentos">
+      <svg class="folhas" viewBox="290 100 980 850" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M480 880 C380 680 410 420 565 292 C700 410 720 650 665 930"/>
+          <path d="M770 890 C560 700 690 250 1155 122 C1290 330 1180 820 770 890 Z"/>
+          <path d="M975 375 C870 470 800 620 790 830"/>
+        </g>
+        <path fill="currentColor" d="M308 603 C520 580 660 760 665 930 C470 880 320 760 308 603 Z"/>
+      </svg>
+      <span>macapá<br>alimentos</span>
+    </a>
+    <nav class="vistas" aria-label="Vistas">
+      <button data-vista="geral" class="ativo">Visão geral</button>
+      <button data-vista="predio">Prédio</button>
+      <a href="?vista=interior" id="visitar-interior">Interior</a>
+      <a href="index.html#interior-da-loja">Imagens do interior</a>
+      <button data-vista="linha">Linha de produtos</button>
+    </nav>
+  </header>
+
+  <main class="palco">
+    <canvas id="cena"></canvas>
+    <div id="rotulos" aria-hidden="true"></div>
+    <aside class="painel">
+      <h2 id="painel-titulo">A loja inteira</h2>
+      <p id="painel-texto"></p>
+      <div id="painel-produtos"></div>
+    </aside>
+    <div class="carregando" id="carregando">Montando a loja…</div>
+  </main>
+
+  <footer class="rodape">
+    <em>Macapá Alimentos — qualidade da granja ao seu dia a dia</em>
+    <small>Arraste para girar · role para aproximar · botão direito para mover</small>
+  </footer>
+
+  <script type="module">
+    const p = new URLSearchParams(location.search);
+    if (p.get('vista') === 'interior' && !p.has('embed')) await import('./src/interior.js');
+    else await import('./src/main.js?v=11');
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "granja-macapa",
+  "private": true,
+  "type": "module",
+  "scripts": { "otimizar": "node otimizar.mjs", "servir": "python servidor_range.py" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
