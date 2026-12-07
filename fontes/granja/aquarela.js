@@ -140,7 +140,7 @@
       v.addEventListener(evento, () => tempoExibido.set(v, v.currentTime));
     }
   });
-  new IntersectionObserver((e) => { if (e[0].isIntersecting) garantir(); }, { rootMargin: '100% 0px' }).observe(sec);
+  new IntersectionObserver((e) => { if (e[0].isIntersecting) garantir(); }, { rootMargin: '250% 0px' }).observe(sec);
   new IntersectionObserver((e) => { dentro = e[0].isIntersecting; if (dentro) ligar(); }).observe(sec);
   medir();
 })();

@@ -1,3 +1,4 @@
+import { aquecer } from './aquecer.js';
 // Macapá · "ovo bom tem origem no rótulo": a cartela de 30 ovos Jumbo em 3D, solta (sem card), que balança e acompanha o mouse.
 // Carrega só quando a seção se aproxima; renderiza só enquanto aparece. Sem WebGL, fica a foto.
 import * as THREE from '../vendor/three.module.js';
@@ -8,10 +9,13 @@ const caixa = document.querySelector('.bandeja');
 const cv = caixa ? caixa.querySelector('.bandeja__3d') : null;
 const sec = document.querySelector('.rotulo');
 if (caixa && cv && sec) {
-  const io = new IntersectionObserver((es) => {
-    if (es[0].isIntersecting) { io.disconnect(); iniciar(); }
-  }, { rootMargin: '400px 0px' });
+  let comecou = false;
+  const comecar = () => { if (comecou) return; comecou = true; io.disconnect(); iniciar(); };
+  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) comecar(); }, { rootMargin: '400px 0px' });
   io.observe(sec);
+  // monta com folga, num momento ocioso, em vez de em cima da rolagem
+  const adiantar = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(comecar, { timeout: 3000 }), 2500);
+  if (document.readyState === 'complete') adiantar(); else addEventListener('load', adiantar);
 }
 
 function iniciar() {
@@ -19,7 +23,7 @@ function iniciar() {
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const saiu = (k) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); renderer.debug.checkShaderErrors = false; }
   catch (e) { console.warn('WebGL indisponível, fica a foto da cartela', e); return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);
@@ -65,6 +69,7 @@ function iniciar() {
     renderer.compile(cena, camera);
     pronta = true; t0 = performance.now();
     caixa.classList.add('tem3d');
+    aquecer(renderer, cena, camera);
   }, undefined, (erro) => console.warn('Cartela jumbo 3D não carregou', erro));
 
   function quadro(agora) {

@@ -1,3 +1,4 @@
+import { aquecer } from './aquecer.js';
 // Macapá · seção "só o melhor": ovos 3D passando com a rolagem (inspirada na penúltima seção do b-egg.farm).
 import { criarOvos } from './casca.js';
 import * as THREE from '../vendor/three.module.js';
@@ -10,7 +11,7 @@ function iniciar(sec) {
   const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });renderer.debug.checkShaderErrors = false; 
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -94,10 +95,12 @@ function iniciar(sec) {
     renderer.render(scene, camera);
   }
 
+  let naTela = false;                                   // sem medir o layout a cada quadro
+  new IntersectionObserver((es) => { naTela = es[es.length - 1].isIntersecting; }).observe(sec);
+  aquecer(renderer, scene, camera);
   function ciclo(tempo) {
     requestAnimationFrame(ciclo);
-    const r = sec.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;   // fora da tela: não desenha
+    if (!naTela) return;                                // fora da tela: não desenha
     quadro(tempo);
   }
 

@@ -1,3 +1,4 @@
+import { aquecer } from './aquecer.js';
 // Macapá · nossa cultura: bloco preso na tela, conduzido pela rolagem, com ovos 3D que andam de um lado ao outro e a descrição no lado oposto.
 // Passos: 1) três ovos · 2) a cartela vazia entra · 3) os 15 ovos caem nas cavidades · 4) cartela montada, com etiqueta, filme e efeitos
 // · 5) a cartela vai ao centro · 6) as duas plastificadas lado a lado: a de ovos brancos e a de ovos vermelhos.
@@ -29,7 +30,7 @@ function iniciar(sec) {
   };
 
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); renderer.debug.checkShaderErrors = false; }
   catch (e) { console.warn('WebGL indisponível, sem os ovos 3D', e); return; }
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
@@ -152,6 +153,7 @@ function iniciar(sec) {
       faiscasB.rotation.y = Math.PI;
       pivoB.add(anelB, faiscasB);
       prontaB = true;
+      aquecer(renderer, scene, camera);
       if (reduzir) quadro(0);
     }, undefined, (erro) => console.warn('Cartela branca 3D não carregou', erro));
   }
@@ -302,10 +304,11 @@ function iniciar(sec) {
     renderer.render(scene, camera);
   }
 
+  let naTela = false;                                   // sem medir o layout a cada quadro
+  new IntersectionObserver((es) => { naTela = es[es.length - 1].isIntersecting; }).observe(sec);
   function ciclo(tempo) {
     requestAnimationFrame(ciclo);
-    const r = sec.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;   // fora da tela: não desenha
+    if (!naTela) return;                                // fora da tela: não desenha
     quadro(tempo);
   }
 

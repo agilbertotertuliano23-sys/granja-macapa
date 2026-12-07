@@ -25,16 +25,18 @@
   }
 
   function quadro() {
-    for (const s of pins) {
-      const r = s.getBoundingClientRect();
+    const medidas = [...pins, ...caps].map((s) => s.getBoundingClientRect());   // lê tudo antes de escrever
+    const escrever = (s, p) => { const v = p.toFixed(4); if (s._p !== v) { s._p = v; s.style.setProperty('--p', v); } };
+    for (const [i, s] of pins.entries()) {
+      const r = medidas[i];
       const p = clamp(-r.top / (r.height - vh()));
-      s.style.setProperty('--p', p.toFixed(4));
+      escrever(s, p);
       if (s.id === 'historia') mostrarPasso(Math.min(passos.length - 1, Math.floor(p * passos.length * 0.9999)));
     }
-    for (const c of caps) {
-      const r = c.getBoundingClientRect();
+    for (const [i, c] of caps.entries()) {
+      const r = medidas[pins.length + i];
       const p = clamp(-r.top / (r.height - vh()));
-      c.style.setProperty('--p', p.toFixed(4));
+      escrever(c, p);
       if (c.classList.contains('cap--loja')) {          // a maquete 3D se aproxima conforme o capítulo rola
         const f = c.querySelector('iframe');
         if (f && f.contentWindow && Math.abs(p - ultimoMaq) > 0.004) { ultimoMaq = p; f.contentWindow.postMessage({ maq: p }, location.origin); }
@@ -142,3 +144,12 @@
   menu.querySelectorAll('a[target]').forEach((a) => a.addEventListener('click', () => menuAbrir(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('on')) { menuAbrir(false); botao.focus(); } });
 })();
+
+// Imagens "lazy" chegavam e eram decodificadas em cima da rolagem: carrega e decodifica antes, uma a uma, com folga.
+addEventListener('load', () => setTimeout(async () => {
+  for (const img of document.querySelectorAll('img[loading="lazy"]')) {
+    img.loading = 'eager';
+    try { await img.decode(); } catch (e) { /* imagem que falhar segue o carregamento normal */ }
+    await new Promise((pronto) => (window.requestIdleCallback || setTimeout)(pronto, { timeout: 400 }));
+  }
+}, 1500));

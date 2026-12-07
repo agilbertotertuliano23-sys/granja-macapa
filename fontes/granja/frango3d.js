@@ -1,3 +1,4 @@
+import { aquecer } from './aquecer.js';
 // Macapá · capítulo do frango: a galinha viva (inteira, animada) e o frango cru em 3D dividido nos cortes (inteiro, sem as asas,
 // coxa com sobrecoxa, coxa e asa), em fila diagonal, todos à vista. Cada peça balança devagar; o ponteiro e a rolagem inclinam o conjunto.
 import * as THREE from '../vendor/three.module.js';
@@ -29,7 +30,7 @@ function iniciar(tela) {
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); renderer.debug.checkShaderErrors = false; }
   catch (e) { console.warn('WebGL indisponível, sem o frango 3D', e); return; }
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
@@ -120,6 +121,7 @@ function iniciar(tela) {
       p.slot = slot;
     }
     pronto = PECAS.every((p) => p.slot);
+    setTimeout(() => aquecer(renderer, cena, camera), 600);   // depois que as texturas chegarem
   }, undefined, (erro) => console.warn('Frango 3D não carregou', erro));
 
   function medir() {

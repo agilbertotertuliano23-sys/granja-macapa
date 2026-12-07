@@ -1,0 +1,1 @@
+export function aquecer(s,t,l){(window.requestIdleCallback||(u=>setTimeout(u,300)))(()=>{const u=[];t.traverse(e=>{u.push([e,e.visible,e.frustumCulled]),e.visible=!0,e.frustumCulled=!1}),s.render(t,l);for(const[e,i,r]of u)e.visible=i,e.frustumCulled=r;s.render(t,l)},{timeout:2500})}

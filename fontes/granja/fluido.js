@@ -4,6 +4,7 @@
   const { gsap, ScrollTrigger } = window;
   if (!gsap || !ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });   // barra de endereço que some não recalcula a página
 
   const raiz = document.documentElement;
   const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
@@ -86,7 +87,7 @@
       ['#estados .estados__miolo', '#empreendimentos'],
       ['#contato', '.rodape'],
     ];
-    cobre.forEach(([atras, frente]) => {
+    if (mouse.matches) cobre.forEach(([atras, frente]) => {   // no toque, o parallax preso à rolagem treme
       if (!um(atras) || !um(frente)) return;
       gsap.fromTo(atras, { y: 0 }, {
         y: () => innerHeight * 0.18,
@@ -122,11 +123,16 @@
   });
 
   // a altura da página muda quando imagens e cenas 3D carregam: recalcula os pontos
-  let espera = 0, altura = 0;
+  let espera = 0, altura = 0, rolou = 0;
+  addEventListener('scroll', () => { rolou = performance.now(); }, { passive: true });
+  const recalcular = () => {                          // recalcular no meio da rolagem dá tranco: espera parar
+    if (performance.now() - rolou < 500) { espera = setTimeout(recalcular, 300); return; }
+    ScrollTrigger.refresh();
+  };
   new ResizeObserver(() => {
     if (document.body.scrollHeight === altura) return;
     altura = document.body.scrollHeight;
     clearTimeout(espera);
-    espera = setTimeout(() => ScrollTrigger.refresh(), 250);
+    espera = setTimeout(recalcular, 250);
   }).observe(document.body);
 })();

@@ -32,7 +32,7 @@ function iniciar() {
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });renderer.debug.checkShaderErrors = false; 
   } catch (e) { console.warn('WebGL indisponível, sem a bandeja 3D', e); clearTimeout(seguranca); liberar(); return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);

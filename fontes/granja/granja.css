@@ -763,3 +763,14 @@ html { scroll-behavior: auto; }
   .usos__ovos .usos__leg--c { bottom: 30svh; }
   .usos__ovos .usos__leg--e { bottom: 17svh; }
 }
+
+/* celular: sem efeito de mistura pesando a rolagem, aquarela mais curta e valor nutricional logo depois dela */
+@media (pointer: coarse), (max-width: 820px) {
+  .nutri__fundo { mix-blend-mode: normal; opacity: .2; will-change: auto; transform: translateX(-35vw); }
+}
+@media (max-width: 820px) and (orientation: portrait) {
+  .aquarela { height: calc(var(--total) * 19svh + 100svh); }
+  #nutri { position: relative; z-index: 2; margin-top: -16svh; padding-top: 0; }
+  #nutri .nutri__miolo { padding-top: 2svh; }
+  #nutri .nutri__onda { display: none; }
+}

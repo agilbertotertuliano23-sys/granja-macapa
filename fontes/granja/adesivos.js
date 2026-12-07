@@ -106,7 +106,7 @@ function mostrarOriginais() {
 
 function obterRenderer() {
   if (!renderer) {
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });renderer.debug.checkShaderErrors = false; 
     renderer.setClearColor(0, 0);
     renderer.autoClear = false;
     renderer.domElement.addEventListener('webglcontextlost', () => {
