@@ -740,3 +740,14 @@ html { scroll-behavior: auto; }
 .rotulo { --rabisco: var(--gema); }
 /* no celular o parágrafo reservava 320 px de altura e abria um vão antes do botão */
 @media (max-width: 820px) { .usos__rodape p { flex: 0 0 auto; } }
+
+/* aquarela em tela em pé: faixa menos ampliada, com as bordas esfumadas, legenda logo abaixo */
+@media (max-width: 820px) and (orientation: portrait) {
+  .aq__palco { background: transparent; }
+  .aquarela .aq__palco { top: 17svh; bottom: auto; height: min(100vw, 52svh);
+    -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+            mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+  .aquarela .aq__cab { left: 0; right: 0; max-width: none; text-align: center; top: 11svh; }
+  .aquarela .aq__cab .script { font-size: 30px; }
+  .aquarela .aq__legendas { top: calc(17svh + min(100vw, 52svh) + 1.5svh); bottom: auto; place-items: start center; }
+}

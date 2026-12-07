@@ -81,11 +81,31 @@
     }
   }
 
+  // tela em pé: o desenho 16:9 não cabe inteiro; o enquadramento acompanha o assunto de cada trecho
+  // [segundo da linha do tempo, centro do assunto na largura do desenho (0 a 1)]
+  const roteiro = [[0, .5], [3.5, .5], [6.5, .28], [9.5, .66], [12, .62], [15, .76], [17.5, .73], [20, .36], [24, .45]];
+  function enquadrar(t) {
+    const v = videos[0];
+    const largura = Math.max(v.clientWidth, v.clientHeight * 16 / 9);
+    const visivel = largura ? v.clientWidth / largura : 1;
+    let x = 50;
+    if (visivel < 0.95) {
+      let k = 1;
+      while (k < roteiro.length - 1 && t > roteiro[k][0]) k++;
+      const [t0, c0] = roteiro[k - 1], [t1, c1] = roteiro[k];
+      const f = clamp((t - t0) / (t1 - t0));
+      const centro = c0 + (c1 - c0) * f * f * (3 - 2 * f);
+      x = clamp((centro - visivel / 2) / (1 - visivel)) * 100;
+    }
+    videos.forEach(video => { video.style.objectPosition = `${x.toFixed(2)}% 50%`; });
+  }
+
   function passo() {
     if (!dentro) { rodando = false; return; }
     atual += (alvo - atual) * (movimentoReduzido.matches ? 1 : 0.14);
     if (Math.abs(alvo - atual) < 0.0003) atual = alvo;
     const t = atual * total;
+    enquadrar(t);
 
     let i = 0;
     for (let k = videos.length - 1; k >= 0; k--) if (t >= inicio[k]) { i = k; break; }
