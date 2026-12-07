@@ -47,6 +47,8 @@
       v.preload = 'auto';
       v.setAttribute('src', v.dataset.src);
       v.load();
+      // iPhone só decodifica o vídeo depois de um play(): toca mudo e pausa na hora
+      v.play().then(() => v.pause()).catch(() => {});
     });
   }
 
