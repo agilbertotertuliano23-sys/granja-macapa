@@ -1,4 +1,4 @@
-// A rolagem faz a foto do frango descer por cima do título; as letras crescem um pouco e ficam atrás dela.
+// A rolagem atravessa o título e revela a mesma mesa que aparece dentro das letras.
 (() => {
   const sec = document.getElementById('usos');
   if (!sec) return;
@@ -17,14 +17,15 @@
     const r = passagem.getBoundingClientRect();
     const p = clamp(-r.top / Math.max(1, r.height - palco.offsetHeight));
     const suave = n => n * n * (3 - 2 * n);
-    const aproximacao = suave(clamp((p - 0.12) / 0.64));
+    const aproximacao = suave(clamp((p - 0.15) / 0.73));
     letras.style.setProperty('--k', clamp((innerHeight - r.top) / r.height).toFixed(4));
-    passagem.style.setProperty('--zoom', (1 + 0.9 * aproximacao).toFixed(4));
+    passagem.style.setProperty('--zoom', (1 + 7 * aproximacao * aproximacao).toFixed(4));
     const apoio = 1 - suave(clamp((p - 0.12) / 0.22));
     passagem.style.setProperty('--apoio', apoio.toFixed(4));
     rodape.inert = apoio === 0 && !rodape.contains(document.activeElement);
-    passagem.style.setProperty('--foto', suave(clamp((p - 0.3) / 0.48)).toFixed(4));   // quanto a foto já desceu
-    passagem.style.setProperty('--mesa-zoom', (1.12 - 0.12 * suave(clamp((p - 0.3) / 0.7))).toFixed(4));
+    passagem.style.setProperty('--foto', suave(clamp((p - 0.49) / 0.34)).toFixed(4));
+    passagem.style.setProperty('--tinta-visivel', (1 - suave(clamp((p - 0.58) / 0.25))).toFixed(4));
+    passagem.style.setProperty('--mesa-zoom', (1.12 - 0.12 * suave(clamp((p - 0.49) / 0.51))).toFixed(4));
   }
   const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(quadro); } };
   addEventListener('scroll', pedir, { passive: true });

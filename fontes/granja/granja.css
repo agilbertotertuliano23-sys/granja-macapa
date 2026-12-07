@@ -774,14 +774,3 @@ html { scroll-behavior: auto; }
   #nutri .nutri__miolo { padding-top: 2svh; }
   #nutri .nutri__onda { display: none; }
 }
-
-/* nossa cultura: a foto do frango desce por cima das letras, com a borda de baixo em onda */
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .com-movimento .usos__mesa {
-    z-index: 2; opacity: 1; bottom: -48px; transform-origin: 50% 100%;
-    transform: translateY(calc((var(--foto, 0) - 1) * 102%)) scale(var(--mesa-zoom, 1.12));
-    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 47px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V45C1360 95 1260 20 1140 55S950 115 830 75 650 20 530 60 340 115 220 70 60 35 0 80Z'/%3E%3C/svg%3E") bottom / 100% 48px no-repeat;
-    mask: linear-gradient(#000 0 0) top / 100% calc(100% - 47px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V45C1360 95 1260 20 1140 55S950 115 830 75 650 20 530 60 340 115 220 70 60 35 0 80Z'/%3E%3C/svg%3E") bottom / 100% 48px no-repeat;
-  }
-  .com-movimento .usos__quadro > .assina { opacity: clamp(0, calc((var(--foto, 0) - .85) * 7), 1); }
-}
