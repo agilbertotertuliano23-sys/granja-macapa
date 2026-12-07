@@ -112,7 +112,8 @@ function iniciar() {
     const c0 = Math.min(1.02, (baseTitulo + 10 + f0 * Wpx * 0.31) / Hpx);       // centro inicial (fração da altura)
 
     const sx = 0.5 + 0.11 * Math.sin(Math.PI * e) * (aspecto < 1 ? 0.3 : 1);
-    const sy = lerp(c0, 0.93, e) + (1 - entra) * 0.5 + 0.006 * Math.sin(t * 1.3);
+    const celular = matchMedia('(max-width: 820px)').matches;           // no celular a cartela para no meio da parte de baixo
+    const sy = lerp(c0, celular ? 0.72 : 0.93, e) + (1 - entra) * 0.5 + 0.006 * Math.sin(t * 1.3);
     const frac = lerp(f0, 0.46 * (aspecto < 1 ? 1.9 : 1), e) * lerp(0.35, 1, entra);
 
     const meiaW = meia * aspecto;

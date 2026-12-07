@@ -701,3 +701,42 @@ body:not(.pronto) .hero__titulo .linha>span,body:not(.pronto) .hero__rabisco pat
 @media (max-width: 820px) {
   .usos__quadro > .assina--centro { left: 4%; width: 92%; }
 }
+
+/* passagem entre seções (com granja/fluido.js): a seção seguinte sobe com borda em onda por cima da anterior */
+.estados, .empre, .rodape, .salada { position: relative; }
+.salada { z-index: 2; }
+.estados { z-index: 3; }
+.empre { z-index: 4; }
+.rodape { z-index: 3; }
+.estados::before, .empre::before, .rodape::before, .salada::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px);
+  height: clamp(34px, 6.5vw, 100px); pointer-events: none; background: var(--onda);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V66C80 22 170 94 280 62S440 4 560 42s200 56 310 16 190-40 280-4 200 30 290-30v96z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V66C80 22 170 94 280 62S440 4 560 42s200 56 310 16 190-40 280-4 200 30 290-30v96z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+.salada { --onda: #101512; }
+.estados { --onda: var(--gema); }
+.empre { --onda: var(--creme); }
+.rodape { --onda: var(--petroleo-esc); }
+/* a rolagem suave é do GSAP; a do CSS atrapalharia o passo a passo */
+html { scroll-behavior: auto; }
+
+/* abertura no celular: mais curta e sem vazio; o bloco do título sobe pouco e continua na tela */
+@media (max-width: 820px) {
+  .hero { height: 165vh; height: 165svh; }
+  .hero__titulo .linha { transform: none; }
+  .hero__selo, .hero__titulo, .hero__rabisco { translate: 0 calc(-9svh * var(--p, 0)); }
+  .hero__selo, .hero__rabisco { opacity: 1; }
+}
+
+/* frases manuscritas divididas em letras (granja/efeitos.js): não herdam os estilos de "span" das seções */
+.palavra, .letra { display: inline-block !important; position: static !important; margin: 0 !important; padding: 0 !important; transform: none !important; font: inherit !important; color: inherit !important; opacity: 1 !important; background: none !important; border: 0 !important; }
+.palavra { white-space: nowrap; }
+/* rabisco de caneta sob os títulos */
+.rabisco { display: block; width: min(70%, 380px); height: auto; margin: .12em 0 0; overflow: visible; }
+.rabisco path { fill: none; stroke: var(--rabisco, var(--vinho)); stroke-width: 7; stroke-linecap: round; }
+.empre__cab .rabisco, .mesa__cab .rabisco { margin-inline: auto; }
+.estados { --rabisco: #1d7a36; }
+.rotulo { --rabisco: var(--gema); }
+/* no celular o parágrafo reservava 320 px de altura e abria um vão antes do botão */
+@media (max-width: 820px) { .usos__rodape p { flex: 0 0 auto; } }

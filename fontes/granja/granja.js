@@ -3,61 +3,7 @@
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const vh = () => window.innerHeight;
 
-  // Suaviza os passos da roda mecânica usando a posição real do documento.
-  // Gestos contínuos do trackpad, toque, teclado e barra de rolagem seguem nativos.
-  const rodaSuave = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
-  let destino = 0, posicao = 0, quadroRoda = 0, ultimoTempo = 0;
-  function pararRoda() {
-    cancelAnimationFrame(quadroRoda);
-    quadroRoda = 0;
-  }
-  function moverRoda(agora) {
-    if (!rodaSuave.matches || Math.abs(scrollY - posicao) > 2 || document.documentElement.classList.contains('menu-aberto')) {
-      pararRoda();
-      return;
-    }
-    const dt = Math.min(0.08, (agora - ultimoTempo) / 1000);
-    ultimoTempo = agora;
-    const restante = destino - posicao;
-    const passo = Math.max(1, Math.abs(restante) * (1 - Math.exp(-dt * 16)));
-    const chegou = Math.abs(restante) <= passo;
-    const proxima = chegou ? destino : posicao + Math.sign(restante) * passo;
-    scrollTo({ top: chegou ? destino : proxima, behavior: 'instant' });
-    posicao = scrollY;
-    if (chegou || (Math.abs(proxima - posicao) > 2)) pararRoda();
-    else quadroRoda = requestAnimationFrame(moverRoda);
-  }
-  addEventListener('wheel', evento => {
-    const passo = Math.abs(evento.deltaY);
-    const roda = evento.deltaMode !== 0 || (passo >= 70 && Number.isInteger(passo) && passo % 10 === 0);
-    if (!rodaSuave.matches || !roda || !evento.cancelable || evento.defaultPrevented || evento.ctrlKey ||
-        evento.shiftKey || evento.deltaX || !passo || !document.body.classList.contains('pronto') ||
-        document.documentElement.classList.contains('menu-aberto') ||
-        evento.target.closest?.('input,textarea,select,iframe,[contenteditable="true"]')) {
-      pararRoda();
-      return;
-    }
-    const pagina = document.scrollingElement;
-    for (let el = evento.target; el && el !== document.body; el = el.parentElement) {
-      if (el.scrollHeight > el.clientHeight + 1 && /^(auto|scroll)$/.test(getComputedStyle(el).overflowY)) {
-        pararRoda();
-        return;
-      }
-    }
-    const unidade = evento.deltaMode === 1 ? 18 : evento.deltaMode === 2 ? vh() : 1;
-    const base = quadroRoda && Math.abs(scrollY - posicao) <= 2 ? destino : scrollY;
-    destino = Math.max(0, Math.min(pagina.scrollHeight - pagina.clientHeight, base + evento.deltaY * unidade));
-    if (destino === scrollY) { pararRoda(); return; }
-    evento.preventDefault();
-    if (!quadroRoda) {
-      posicao = scrollY;
-      ultimoTempo = performance.now();
-      quadroRoda = requestAnimationFrame(moverRoda);
-    }
-  }, { passive: false });
-  for (const evento of ['pointerdown','touchstart','keydown','hashchange','pagehide']) {
-    addEventListener(evento, pararRoda, { passive: true });
-  }
+  // A rolagem com inércia fica em granja/fluido.js (GSAP).
 
   // seções presas: p = quanto da rolagem interna já passou
   const pins = [...document.querySelectorAll('[data-pin]')];
@@ -189,7 +135,8 @@
     menuAbrir(false);
     if (!alvo) return;
     e.preventDefault();                                   // pula direto: rolar suave por dezenas de milhares de px atravessa todas as seções presas
-    scrollTo({ top: alvo.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+    if (window.rolarSuave) window.rolarSuave(alvo);
+    else scrollTo({ top: alvo.getBoundingClientRect().top + scrollY, behavior: 'instant' });
     history.replaceState(null, '', a.getAttribute('href'));
   }));
   menu.querySelectorAll('a[target]').forEach((a) => a.addEventListener('click', () => menuAbrir(false)));
