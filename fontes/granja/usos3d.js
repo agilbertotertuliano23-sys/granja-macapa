@@ -1,6 +1,7 @@
 // Macapá · nossa cultura: bloco preso na tela, conduzido pela rolagem, com ovos 3D que andam de um lado ao outro e a descrição no lado oposto.
 // Passos: 1) três ovos · 2) a cartela vazia entra · 3) os 15 ovos caem nas cavidades · 4) cartela montada, com etiqueta, filme e efeitos
 // · 5) a cartela vai ao centro · 6) as duas plastificadas lado a lado: a de ovos brancos e a de ovos vermelhos.
+import { criarOvos } from './casca.js';
 import * as THREE from '../vendor/three.module.js';
 import { GLTFLoader } from '../vendor/addons/loaders/GLTFLoader.js';
 import { ambiente } from '../src/lojaGlb.js';
@@ -55,27 +56,10 @@ function iniciar(sec) {
   scene.add(chao);
 
   // ---------- passo 1: três ovos ----------
-  const pontos = [], P = 56;
-  for (let i = 0; i <= P; i++) {
-    const t = Math.PI - (i / P) * Math.PI;
-    pontos.push(new THREE.Vector2(Math.max(Math.sin(t) * (1 - 0.17 * Math.cos(t)) * 0.76, 0.0001), Math.cos(t)));
-  }
-  const geo = new THREE.LatheGeometry(pontos, 72);
   let sem = 11;
   const rnd = () => { sem |= 0; sem = (sem + 0x6d2b79f5) | 0; let t = Math.imul(sem ^ (sem >>> 15), 1 | sem); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  function casca(base, pinta) {
-    const c = document.createElement('canvas'); c.width = c.height = 256;
-    const g = c.getContext('2d');
-    g.fillStyle = base; g.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 1400; i++) {
-      g.fillStyle = `rgba(${pinta},${0.04 + rnd() * 0.09})`;
-      g.beginPath(); g.arc(rnd() * 256, rnd() * 256, 0.6 + rnd() * 2.2, 0, 7); g.fill();
-    }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
-    return t;
-  }
-  const mat = (base, pinta, brilho) => new THREE.MeshPhysicalMaterial({ map: casca(base, pinta), roughness: 0.58, clearcoat: brilho, clearcoatRoughness: 0.55 });
-  const tipos = [mat('#f3ede0', '150,120,80', 0.12), mat('#b9693a', '90,40,15', 0.18), mat('#cf9560', '110,70,30', 0.15)];
+  const { geo, tipos } = criarOvos(reduzir ? () => quadro(0) : undefined);
+
   const grupo = new THREE.Group();
   const partes = [
     { t: 1, esc: 2.5, x: 0, y: 0, z: 0, rz: 0.12 },
@@ -104,7 +88,7 @@ function iniciar(sec) {
   let etiqueta = null;
   const filmes = [];
 
-  new GLTFLoader().load('assets/cartela-15-ovos.glb', (gltf) => {
+  new GLTFLoader().load('assets/cartela-15-ovos.glb?v=2', (gltf) => {
     const m = gltf.scene;
     m.updateMatrixWorld(true);
     // cada ovo ganha um pivô no próprio centro, para poder cair girando sem balançar em volta da origem do modelo
@@ -142,6 +126,7 @@ function iniciar(sec) {
     efeitos.add(anel);
     criarFaiscas();
     pronta = true;
+    if (reduzir) quadro(0);
     carregarBranca();
   }, undefined, (erro) => console.warn('Cartela 3D não carregou', erro));
 
@@ -149,19 +134,38 @@ function iniciar(sec) {
   const pivoB = new THREE.Group(), giroB = new THREE.Group();
   pivoB.add(giroB); pivoB.visible = false; scene.add(pivoB);
   let larguraB = 1, prontaB = false;
+  let anelB, faiscasB;
   function carregarBranca() {
-    new GLTFLoader().load('assets/cartela-15-ovos-brancos.glb', (gltf) => {
+    new GLTFLoader().load('assets/cartela-15-ovos-brancos.glb?v=2', (gltf) => {
       const m = gltf.scene;
       m.traverse((o) => { if (o.isMesh && (/^Bandeja/i.test(o.name) || /^Ovo/i.test(o.name))) { o.castShadow = true; o.receiveShadow = true; } });
       const caixa = new THREE.Box3().setFromObject(m);
       larguraB = caixa.getSize(new THREE.Vector3()).x;
       m.position.sub(caixa.getCenter(new THREE.Vector3()));
       giroB.add(m);
+      anelB = anel.clone();
+      anelB.material = anel.material.clone();
+      // As partículas usam as posições já animadas da vermelha, na escala da branca.
+      faiscasB = faiscas.clone();
+      faiscasB.material = faiscas.material.clone();
+      faiscasB.scale.setScalar(larguraB / largura);
+      faiscasB.rotation.y = Math.PI;
+      pivoB.add(anelB, faiscasB);
       prontaB = true;
+      if (reduzir) quadro(0);
     }, undefined, (erro) => console.warn('Cartela branca 3D não carregou', erro));
   }
 
   let anel = null, faiscas = null;
+  function atualizarAnel(malha, larguraCartela, progresso, tempo) {
+    const choque = clamp(progresso / 0.22);
+    const pulso = reduzir ? 0 : (Math.sin(tempo * 1.6) * 0.5 + 0.5);
+    const raio = (choque < 1 ? lerp(0.25, 1.5, choque) : 0.78 + pulso * 0.08) * larguraCartela * 0.5;
+    malha.visible = progresso > 0;
+    malha.scale.set(raio, raio, 1);
+    malha.material.opacity = choque < 1 ? (1 - choque) * 0.9 : 0.28 + pulso * 0.2;
+    malha.position.y = -0.02 * larguraCartela;
+  }
   const NF = 150, fase = new Float32Array(NF), ang = new Float32Array(NF), alt = new Float32Array(NF);
   function criarFaiscas() {
     const c = document.createElement('canvas'); c.width = c.height = 64;
@@ -253,7 +257,7 @@ function iniciar(sec) {
           e.g.visible = k > 0;
           const q = k <= 0 ? 0 : 1 - quique(k);                          // 1 no alto, 0 pousado
           e.g.position.set(e.base.x, e.base.y + q * H, e.base.z);          // pousados, os ovos ficam exatamente no lugar: nada vaza pelo rótulo
-          e.g.rotation.set(q * 3.2, q * 2.0 + e.ordem, q * 1.4);
+          e.g.rotation.set(q * 3.2, q * (2.0 + e.ordem), q * 1.4);
         });
 
         // passo 4: etiqueta e filme fecham a cartela, com uma onda de brilho
@@ -263,13 +267,7 @@ function iniciar(sec) {
 
         if (anel && faiscas) {
           const f = clamp((u - 2.55) / 0.45);                            // 0 a 1 no fim
-          const choque = clamp((u - 2.55) / 0.22);                       // onda de choque rápida
-          anel.visible = f > 0;
-          const pulso = reduzir ? 0 : (Math.sin(t * 1.6) * 0.5 + 0.5);
-          const R = choque < 1 ? lerp(0.25, 1.5, choque) : 0.78 + pulso * 0.08;
-          anel.scale.set(R * largura * 0.5, R * largura * 0.5, 1);
-          anel.material.opacity = choque < 1 ? (1 - choque) * 0.9 : 0.28 + pulso * 0.2;
-          anel.position.y = -0.02 * largura;
+          atualizarAnel(anel, largura, u - 2.55, t);
           const pos = faiscas.geometry.attributes.position, cor = faiscas.geometry.attributes.color;
           for (let i = 0; i < NF; i++) {
             const kf = (reduzir ? fase[i] : (t * 0.28 + fase[i]) % 1);
@@ -292,6 +290,10 @@ function iniciar(sec) {
         pivoB.scale.setScalar((alvoB / larguraB) * duoB);
         pivoB.rotation.x = 0.88 + 0.04 * Math.sin(t * 0.6 + 1);
         giroB.rotation.y = 0.3 + (1 - duoB) * Math.PI * 2 + (reduzir ? 0 : Math.sin(t * 0.45 + 1) * 0.12);
+        const entrada = u - 4.55;
+        atualizarAnel(anelB, larguraB, entrada, t);
+        faiscasB.visible = entrada > 0;
+        faiscasB.material.opacity = clamp(entrada / 0.45);
       }
       sol.target.position.set(pivo.visible ? pivo.position.x : grupo.position.x, 0, 0);
     } else {

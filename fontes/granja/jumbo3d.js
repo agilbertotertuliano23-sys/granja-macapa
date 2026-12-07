@@ -25,9 +25,9 @@ function iniciar() {
   renderer.setClearColor(0x000000, 0);
   const cena = new THREE.Scene();
   cena.environment = ambiente(renderer);
-  cena.environmentIntensity = 0.95;
+  cena.environmentIntensity = 0.68;
   cena.add(new THREE.HemisphereLight(0xfff3dc, 0x8aa89a, 0.9));
-  const sol = new THREE.DirectionalLight(0xffe6bd, 2.4);
+  const sol = new THREE.DirectionalLight(0xfff1df, 2.15);
   sol.position.set(2, 3, 3);
   cena.add(sol);
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 20);
@@ -54,7 +54,7 @@ function iniciar() {
     my = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1.5, 1.5);
   });
 
-  new GLTFLoader().load('assets/cartela-30-ovos-jumbo.glb', (gltf) => {
+  new GLTFLoader().load('assets/cartela-30-ovos-jumbo.glb?v=2', (gltf) => {
     const m = gltf.scene;
     const bb = new THREE.Box3().setFromObject(m);
     largura = Math.max(bb.getSize(new THREE.Vector3()).x, bb.getSize(new THREE.Vector3()).z);

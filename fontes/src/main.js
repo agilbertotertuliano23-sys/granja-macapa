@@ -11,7 +11,7 @@ import { criarLojaGlb, carregarInterior } from './lojaGlb.js';
 
 // as letras dos letreiros são desenhadas em canvas: esperar as fontes (com limite, se estiver offline)
 if (document.fonts) {
-  const pedidos = ['900 96px Nunito', '800 84px Nunito', 'italic 600 76px Fraunces'].map((f) => document.fonts.load(f));
+  const pedidos = ['900 96px Outfit', '800 84px Outfit', 'italic 600 76px Fraunces'].map((f) => document.fonts.load(f));
   await Promise.race([Promise.all(pedidos), new Promise((ok) => setTimeout(ok, 2500))]);
 }
 

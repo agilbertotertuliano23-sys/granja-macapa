@@ -38,9 +38,9 @@ function iniciar() {
   renderer.setClearColor(0x000000, 0);
   const cena = new THREE.Scene();
   cena.environment = ambiente(renderer);
-  cena.environmentIntensity = 0.9;
+  cena.environmentIntensity = 0.68;
   cena.add(new THREE.HemisphereLight(0xfff3dc, 0xc9b890, 0.9));
-  const sol = new THREE.DirectionalLight(0xffe6bd, 2.3);
+  const sol = new THREE.DirectionalLight(0xfff1df, 2.15);
   sol.position.set(2, 3, 3);
   cena.add(sol);
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 20);
@@ -53,19 +53,23 @@ function iniciar() {
   pivo.add(giro);
   cena.add(pivo);
   let largura = 0.26;                 // largura natural da bandeja, ajustada ao carregar
-  let pronta = false, t0 = 0;
+  let pronta = false, t0 = Infinity;
+  const pin = hero.querySelector('.pin');
 
   function medir() {
-    const w = cv.clientWidth, h = cv.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    const w = pin.clientWidth, h = pin.clientHeight;
+    if (!w || !h) return;
+    // Estende só a área abaixo da hero. Nos primeiros h pixels a projeção é a original.
+    const alturaCanvas = h + Math.ceil(Math.max(h * 0.58, w * 0.38));
+    cv.style.height = alturaCanvas + 'px';
+    renderer.setSize(w, alturaCanvas, false);
+    camera.setViewOffset(w, h, 0, 0, w, alturaCanvas);
   }
-  new ResizeObserver(medir).observe(cv);
+  new ResizeObserver(medir).observe(pin);
   medir();
 
   const carregador = new GLTFLoader();
-  carregador.load('assets/cartela-15-ovos.glb', (gltf) => {
+  carregador.load('assets/cartela-15-ovos.glb?v=2', (gltf) => {
     const m = gltf.scene;
     const caixa = new THREE.Box3().setFromObject(m);
     const c = caixa.getCenter(new THREE.Vector3());
@@ -85,7 +89,7 @@ function iniciar() {
   }, (erro) => { console.warn('Bandeja 3D não carregou', erro); clearTimeout(seguranca); liberar(); });
 
   let visivel = true;
-  new IntersectionObserver((es) => { visivel = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+  new IntersectionObserver((es) => { visivel = es[0].isIntersecting; }, { threshold: 0 }).observe(cv);
 
   function quadro(agora) {
     requestAnimationFrame(quadro);
@@ -101,8 +105,8 @@ function iniciar() {
     const entra = reduzir ? 1 : saiu(k);
 
     // ponto de partida: logo abaixo do título (sem cobrir a legenda), do tamanho que couber; depois desce e cresce até o fim do herói
-    const Wpx = cv.clientWidth, Hpx = cv.clientHeight;
-    const baseTitulo = titulo.getBoundingClientRect().bottom - cv.getBoundingClientRect().top;
+    const Wpx = pin.clientWidth, Hpx = pin.clientHeight;
+    const baseTitulo = titulo.getBoundingClientRect().bottom - pin.getBoundingClientRect().top;
     const livre = Hpx - (baseTitulo + 10);                                     // altura livre sob o título
     const f0 = clamp((livre * 1.2) / (Wpx * 0.62), 0.14, aspecto < 1 ? 0.8 : 0.3);     // no celular a cartela começa maior                  // aceita cortar até ~20% pela borda de baixo
     const c0 = Math.min(1.02, (baseTitulo + 10 + f0 * Wpx * 0.31) / Hpx);       // centro inicial (fração da altura)

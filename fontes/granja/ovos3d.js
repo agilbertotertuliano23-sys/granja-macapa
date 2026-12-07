@@ -1,4 +1,5 @@
 // Macapá · seção "só o melhor": ovos 3D passando com a rolagem (inspirada na penúltima seção do b-egg.farm).
+import { criarOvos } from './casca.js';
 import * as THREE from '../vendor/three.module.js';
 
 const sec = document.querySelector('[data-ovos3d]');
@@ -32,37 +33,9 @@ function iniciar(sec) {
   chao.receiveShadow = true;
   scene.add(chao);
 
-  // modelo do ovo: perfil girado (mais fino em cima)
-  function ovoGeo() {
-    const pts = [], N = 56;
-    for (let i = 0; i <= N; i++) {
-      const t = Math.PI - (i / N) * Math.PI;                      // de baixo para cima
-      pts.push(new THREE.Vector2(Math.max(Math.sin(t) * (1 - 0.17 * Math.cos(t)) * 0.76, 0.0001), Math.cos(t)));
-    }
-    return new THREE.LatheGeometry(pts, 72);
-  }
-  const geo = ovoGeo();
-
-  // texturas de casca: cor base + pintinhas, determinísticas
   let sem = 7;
   const rnd = () => { sem |= 0; sem = (sem + 0x6d2b79f5) | 0; let t = Math.imul(sem ^ (sem >>> 15), 1 | sem); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  function casca(base, pinta) {
-    const c = document.createElement('canvas'); c.width = c.height = 256;
-    const g = c.getContext('2d');
-    g.fillStyle = base; g.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 1400; i++) {
-      g.fillStyle = `rgba(${pinta},${0.04 + rnd() * 0.09})`;
-      g.beginPath(); g.arc(rnd() * 256, rnd() * 256, 0.6 + rnd() * 2.2, 0, 7); g.fill();
-    }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
-    return t;
-  }
-  const mat = (base, pinta, brilho) => new THREE.MeshPhysicalMaterial({ map: casca(base, pinta), roughness: 0.58, clearcoat: brilho, clearcoatRoughness: 0.55 });
-  const tipos = [
-    mat('#f3ede0', '150,120,80', 0.12),   // branco
-    mat('#b9693a', '90,40,15', 0.18),     // vermelho
-    mat('#cf9560', '110,70,30', 0.15),    // caipira claro
-  ];
+  const { geo, tipos } = criarOvos(reduzir ? () => quadro(0) : undefined);
 
   // disposição: uma faixa longa; a câmera anda por ela.
   // Cada ovo ocupa uma esfera (raio = meia altura, com folga para o balanço e o giro): nenhum entra no outro.

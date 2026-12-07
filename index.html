@@ -10,11 +10,11 @@
   <link rel="modulepreload" href="vendor/three.module.js">
   <link rel="modulepreload" href="vendor/three.core.js">
   <link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js">
-  <link rel="preload" href="assets/cartela-15-ovos.glb" as="fetch" crossorigin>
+  <link rel="preload" href="assets/cartela-15-ovos.glb?v=2" as="fetch" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@700;800;900&family=Anton&family=Space+Mono&family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="granja/granja.css?v=95">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..900&family=Outfit:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="granja/granja.css?v=108">
 </head>
 <body>
 
@@ -34,7 +34,7 @@
   <ul class="menu__links">
     <li><a href="#inicio"><small>01</small>Início</a></li>
     <li><a href="#aquarela"><small>02</small>A granja</a></li>
-    <li><a href="#historia"><small>03</small>História</a></li>
+    <li><a href="#historia-da-macapa"><small>03</small>História</a></li>
     <li><a href="#empreendimentos"><small>04</small>Empreendimentos</a></li>
     <li><a href="#mesa"><small>05</small>Da granja à mesa</a></li>
     <li><a href="#contato"><small>06</small>Contato</a></li>
@@ -56,8 +56,8 @@
       <span class="linha"><span>à sua <em>mesa.</em></span></span>
     </h1>
     <svg class="hero__rabisco" viewBox="0 0 420 40" aria-hidden="true"><path d="M4 28 C 70 6, 130 36, 200 16 S 340 6, 416 24" /></svg>
-    <img class="flutua flutua--a" src="assets/logo-frango.webp" alt="Frango Macapá">
-    <img class="flutua flutua--b" src="assets/logo-ovos.webp" alt="Ovos Macapá">
+    <span class="flutua flutua--a" data-adesivo="-42"><img src="assets/logo-frango.webp" width="720" height="651" alt="Frango Macapá"></span>
+    <span class="flutua flutua--b" data-adesivo="48"><img src="assets/logo-ovos.webp" width="720" height="660" alt="Ovos Macapá"></span>
     <p class="hero__rolar">role para ver a nossa história</p>
     <canvas class="hero__bandeja" aria-hidden="true"></canvas>
     <div class="gema" aria-hidden="true">
@@ -69,14 +69,34 @@
 
 <!-- 1d · NOSSA CULTURA: letras gigantes centralizadas com a pintura deslizando por dentro (referência: b-egg.farm, "Ways of using") -->
 <section class="usos" id="usos" aria-label="O cuidado começa lá na origem. Macapá é daqui, é da gente.">
-  <div class="usos__miolo">
-    <p class="usos__script" aria-hidden="true">nossa cultura</p>
-    <h2 class="usos__titulo"><span class="usos__letras">O cuidado começa<br>lá na origem <i class="usos__ponto"></i><br>Macapá é daqui <i class="usos__ponto usos__ponto--b"></i><br>é da gente <i class="usos__ponto"></i></span></h2>
-    <div class="usos__rodape">
-      <p>Da granja à mesa, a gente cuida de cada passo como quem cuida da família: do sertão da Paraíba para a sua casa, com orgulho de ser nordestino e preço que cabe no bolso.</p>
-      <a class="usos__botao" href="#historia">Conhecer nossa história</a>
+  <div class="usos__passagem">
+    <div class="usos__quadro">
+      <div class="usos__mesa" aria-hidden="true"></div>
+      <div class="usos__miolo">
+        <p class="usos__script" aria-hidden="true">nossa cultura</p>
+        <h2 class="usos__titulo"><span class="usos__letras">O cuidado começa<br>lá na origem <i class="usos__ponto"></i><br>Macapá é daqui <i class="usos__ponto usos__ponto--b"></i><br>é da gente <i class="usos__ponto"></i></span></h2>
+        <div class="usos__rodape">
+          <p>Da granja à mesa, a gente cuida de cada passo como quem cuida da família: do sertão da Paraíba para a sua casa, com orgulho de ser nordestino e preço que cabe no bolso.</p>
+          <a class="usos__botao" href="#historia-da-macapa">Conhecer nossa história</a>
+        </div>
+      </div>
     </div>
   </div>
+  <section class="salada" id="historia-da-macapa" aria-labelledby="origem-titulo">
+    <span class="salada__simbolo" data-adesivo="38"><img src="assets/simbolo-macapa.webp" width="509" height="444" alt=""></span>
+    <div class="salada__miolo" id="salada">
+      <picture class="salada__foto">
+        <source type="image/webp" srcset="assets/salada-ovos-macapa.webp">
+        <img src="assets/salada-ovos-macapa.png" width="1254" height="1254" loading="lazy" decoding="async" alt="Salada com ovos cozidos ao lado de uma cartela de 15 Ovos Macapá.">
+      </picture>
+      <div class="salada__texto">
+        <h2 id="origem-titulo">Olá, somos a Macapá Alimentos.</h2>
+        <p>Tudo começou com uma granja. Em 2013 nasce o Frango Macapá, em Princesa Isabel, no sertão da Paraíba. Uma família, galinhas bem cuidadas e uma ideia simples: o cuidado começa lá na origem. Depois, os ovos ganharam casa própria no Sítio Cedro, na zona rural, com a postura comercial de ovos brancos e vermelhos, selecionados, classificados e embalados, cada bandeja com o seu rótulo.</p>
+        <p>Do sertão, a mesma qualidade viaja de caminhão, com entrega no mesmo dia em Princesa Isabel e região e clientes em mais de 5 estados. A granja também abriu uma loja, a Macapá Alimentos, na Praça Epitácio Pessoa: carnes no atacado e varejo, frango, ovos, peixes, espetinhos e bebidas. O boi vem do confinamento da própria família.</p>
+        <p>Em novembro de 2026 veio a casa nova: um espaço mais amplo, uma nova estrutura e a mesma qualidade de sempre.</p>
+      </div>
+    </div>
+  </section>
   <div class="usos__ovos" data-usos3d>
     <div class="pin">
       <canvas aria-hidden="true"></canvas>
@@ -94,7 +114,6 @@
   <div class="pin">
     <header class="aq__cab">
       <p class="script">antes da história</p>
-      <h2>o Nordeste que <em>cria</em> a Macapá</h2>
     </header>
     <div class="aq__palco">
       <video class="aq__v" muted playsinline preload="none" poster="assets/aquarela/sol.webp" data-src="assets/aquarela/t1-sol-bois.mp4" data-dur="8" aria-hidden="true" tabindex="-1"></video>
@@ -102,10 +121,10 @@
       <video class="aq__v" muted playsinline preload="none" poster="assets/aquarela/galinha.webp" data-src="assets/aquarela/t3-galinha-granja.mp4" data-dur="8" aria-hidden="true" tabindex="-1"></video>
     </div>
     <div class="aq__legendas" aria-live="polite">
-      <p class="aq__leg on" data-de="0" data-ate="5.2"><b>O sol do Nordeste</b><span>Tudo começa cedo, no sertão da Paraíba.</span></p>
-      <p class="aq__leg" data-de="5.2" data-ate="13"><b>Os bois da família</b><span>O gado do confinamento Macapá, no curral.</span></p>
-      <p class="aq__leg" data-de="13" data-ate="21"><b>As poedeiras</b><span>Elas dão o ovo que chega à sua mesa.</span></p>
-      <p class="aq__leg" data-de="21" data-ate="25"><b>A granja</b><span>Do galpão para a mesa de quem a gente conhece.</span></p>
+      <p class="aq__leg on" data-de="0" data-ate="3.4"><b>Princesa Isabel, 2013</b><span>Foi aqui que nossa família começou a criar frangos.</span></p>
+      <p class="aq__leg" aria-hidden="true" data-de="3.4" data-ate="11"><b>O gado é de casa</b><span>O boi que chega ao nosso açougue na Praça Epitácio Pessoa sai do curral da família.</span></p>
+      <p class="aq__leg" aria-hidden="true" data-de="11" data-ate="19"><b>Antes de fechar a cartela</b><span>A gente recolhe os ovos das poedeiras, confere a casca e separa por tamanho.</span></p>
+      <p class="aq__leg" aria-hidden="true" data-de="19" data-ate="24"><b>Sítio Cedro, Princesa Isabel</b><span>Guarde esse nome. É o endereço da granja que você encontra no rótulo da cartela.</span></p>
     </div>
     <div class="aq__logos"><img src="assets/logo-frango.webp" alt="Frango Macapá"><img src="assets/logo-ovos.webp" alt="Ovos Macapá"></div>
     <div class="aq__pontos" aria-hidden="true"><i class="aq__ponto on"></i><i class="aq__ponto"></i><i class="aq__ponto"></i><i class="aq__ponto"></i></div>
@@ -127,35 +146,18 @@
 </section>
 
 
-<!-- 2 · HISTÓRIA: linha do tempo presa à tela -->
-<section class="historia" id="historia" data-pin data-passos="5">
-  <div class="pin">
-    <div class="historia__ano" aria-live="polite">
-      <span class="ano" data-ano>2013</span>
+<!-- 2 · ONDE ESTAMOS: legendas à esquerda, mapa do Brasil à direita -->
+<section class="estados" id="estados" aria-labelledby="estados-titulo">
+  <div class="estados__miolo">
+    <div class="estados__legenda">
+      <h2 id="estados-titulo">Onde a Macapá está</h2>
+      <ul>
+        <li><b>Paraíba</b><span>Princesa Isabel: granja e loja</span></li>
+        <li><b>Pernambuco</b><span>São José do Egito</span></li>
+        <li><b>Rio Grande do Norte</b><span>Caicó</span></li>
+      </ul>
     </div>
-    <ol class="historia__passos">
-      <li class="passo">
-        <h2>Tudo começou com uma granja.</h2>
-        <p>Em 2013 nasce o Frango Macapá, em Princesa Isabel, no sertão da Paraíba. Uma família, galinhas bem cuidadas e uma ideia simples: o cuidado começa lá na origem.</p>
-      </li>
-      <li class="passo">
-        <h2>Os ovos ganham casa própria.</h2>
-        <p>No Sítio Cedro, na zona rural, a postura comercial de ovos brancos e vermelhos. Os ovos são selecionados, classificados e embalados, cada bandeja com o seu rótulo.</p>
-      </li>
-      <li class="passo">
-        <h2>Do sertão para mais de 5 estados.</h2>
-        <p>A mesma qualidade viaja de caminhão. Entrega no mesmo dia em Princesa Isabel e região, e clientes em mais de 5 estados.</p>
-      </li>
-      <li class="passo">
-        <h2>A granja abre uma loja.</h2>
-        <p>Nasce a Macapá Alimentos, na Praça Epitácio Pessoa: carnes no atacado e varejo, frango, ovos, peixes, espetinhos e bebidas. O boi vem do confinamento da própria família.</p>
-      </li>
-      <li class="passo">
-        <h2>Novembro de 2026: casa nova.</h2>
-        <p>Um espaço mais amplo, uma nova estrutura e a mesma qualidade de sempre. A loja está de cara nova.</p>
-      </li>
-    </ol>
-    <div class="historia__barra"><i data-barra></i></div>
+    <img class="estados__mapa" src="assets/mapa-brasil-atendidos.svg" width="1080" height="1015" loading="lazy" decoding="async" alt="Mapa do Brasil com Paraíba, Pernambuco e Rio Grande do Norte contornados em verde.">
   </div>
 </section>
 
@@ -232,6 +234,44 @@
       <figure class="tela tela--3d" data-frango3d role="img" aria-label="Frango cru em 3D dividido nos cortes (inteiro, sem as asas, coxa com sobrecoxa, coxa e asa) e a bandeja de frango já fatiado">
         <canvas aria-hidden="true"></canvas>
       </figure>
+      <svg class="assina assina--larga" viewBox="-17 -114 1360 190" role="img" aria-label="Macapá é daqui, é da gente!">
+        <g transform="skewX(-10)">
+          <path pathLength="1" style="--a:0.0000;--d:0.2794" d="M -6 -14 C -14 6 8 8 16 -14 C 26 -42 30 -74 36 -100 C 38 -70 38 -34 40 -8 C 50 -36 62 -76 74 -100 C 74 -68 72 -34 77 -10 C 86 -38 98 -74 110 -98 C 108 -66 96 -14 108 -3 C 114 2 121 -4 126 -10 C 134 -24 146 -46 166 -44 C 156 -56 136 -40 136 -20 C 136 4 156 0 166 -34 L 168 -48 C 166 -32 158 -2 170 -1 C 176 -1 179 -6 182 -10 C 190 -28 204 -50 217 -49 C 225 -48 224 -39 218 -40 C 214 -52 191 -40 191 -20 C 191 -5 199 0 208 0 C 216 0 222 -4 228 -10 C 236 -24 248 -46 268 -44 C 258 -56 238 -40 238 -20 C 238 4 258 0 268 -34 L 270 -48 C 268 -32 260 -2 272 -1 C 278 -1 281 -6 284 -10 C 292 -20 300 -38 304 -50 L 290 44 L 301 -26 C 306 -46 330 -58 331 -34 C 332 -12 314 6 299 -4 C 312 6 328 -2 338 -10 C 346 -24 358 -46 378 -44 C 368 -56 348 -40 348 -20 C 348 4 368 0 378 -34 L 380 -48 C 378 -32 370 -2 382 -1 C 388 -1 391 -6 394 -10"/>
+          <path pathLength="1" style="--a:0.2794;--d:0.0051" d="M 368 -62 L 384 -80"/>
+          <path pathLength="1" style="--a:0.2845;--d:0.0219" d="M 428 -10 C 442 -13 462 -25 462 -40 C 462 -52 449 -51 443 -39 C 436 -25 435 0 452 0 C 460 0 466 -4 472 -10"/>
+          <path pathLength="1" style="--a:0.3064;--d:0.0051" d="M 452 -64 L 468 -82"/>
+          <path pathLength="1" style="--a:0.3115;--d:0.1867" d="M 506 -10 C 514 -24 526 -46 546 -44 C 536 -56 516 -40 516 -20 C 516 4 536 0 546 -34 L 560 -104 C 554 -70 538 -2 550 -1 C 556 -1 559 -6 562 -10 C 570 -24 582 -46 602 -44 C 592 -56 572 -40 572 -20 C 572 4 592 0 602 -34 L 604 -48 C 602 -32 594 -2 606 -1 C 612 -1 615 -6 618 -10 C 626 -24 638 -46 658 -44 C 648 -56 628 -40 628 -20 C 628 4 648 0 658 -34 L 660 -48 L 649 38 C 650 52 662 40 656 24 C 654 14 664 -2 674 -10 C 680 -20 686 -38 689 -48 C 686 -30 677 -1 692 -1 C 702 -1 710 -24 715 -48 C 712 -30 706 -2 718 -1 C 724 -1 727 -6 730 -10 C 736 -20 742 -38 746 -48 C 743 -30 735 -1 748 -1 C 754 -1 758 -6 762 -10"/>
+          <path pathLength="1" style="--a:0.4981;--d:0.0051" d="M 752 -65 L 753 -67"/>
+          <path pathLength="1" style="--a:0.5032;--d:0.0051" d="M 771 -3 C 774 4 769 13 762 18"/>
+          <path pathLength="1" style="--a:0.5083;--d:0.0219" d="M 810 -10 C 824 -13 844 -25 844 -40 C 844 -52 831 -51 825 -39 C 818 -25 817 0 834 0 C 842 0 848 -4 854 -10"/>
+          <path pathLength="1" style="--a:0.5302;--d:0.0051" d="M 834 -64 L 850 -82"/>
+          <path pathLength="1" style="--a:0.5353;--d:0.0889" d="M 888 -10 C 896 -24 908 -46 928 -44 C 918 -56 898 -40 898 -20 C 898 4 918 0 928 -34 L 942 -104 C 936 -70 920 -2 932 -1 C 938 -1 941 -6 944 -10 C 952 -24 964 -46 984 -44 C 974 -56 954 -40 954 -20 C 954 4 974 0 984 -34 L 986 -48 C 984 -32 976 -2 988 -1 C 994 -1 997 -6 1000 -10"/>
+          <path pathLength="1" style="--a:0.6242;--d:0.1589" d="M 1034 -10 C 1042 -24 1054 -46 1074 -44 C 1064 -56 1044 -40 1044 -20 C 1044 4 1064 0 1074 -34 L 1076 -48 C 1072 -18 1068 22 1055 40 C 1044 52 1037 36 1052 24 C 1064 14 1080 4 1090 -10 C 1104 -13 1124 -25 1124 -40 C 1124 -52 1111 -51 1105 -39 C 1098 -25 1097 0 1114 0 C 1122 0 1128 -4 1134 -10 C 1141 -22 1148 -40 1152 -50 L 1143 0 C 1150 -28 1162 -50 1172 -48 C 1184 -46 1162 -1 1178 -1 C 1184 -1 1187 -6 1190 -10 C 1200 -28 1212 -62 1220 -90 C 1214 -62 1197 -1 1212 -1 C 1218 -1 1224 -6 1228 -10 C 1242 -13 1262 -25 1262 -40 C 1262 -52 1249 -51 1243 -39 C 1236 -25 1235 0 1252 0 C 1260 0 1266 -4 1272 -10"/>
+          <path pathLength="1" style="--a:0.7830;--d:0.0051" d="M 1199 -60 L 1230 -63"/>
+          <path pathLength="1" style="--a:0.7881;--d:0.0103" d="M 1296 -96 L 1283 -28"/>
+          <path pathLength="1" style="--a:0.7984;--d:0.0051" d="M 1278 -3 L 1279 -5"/>
+          <path pathLength="1" style="--a:0.8035;--d:0.1965" d="M 20 66 C 455.7 46 976.5 42 1338 30"/>
+        </g>
+      </svg>
+      <svg class="assina assina--alta" viewBox="-17 -114 799 360" role="img" aria-label="Macapá é daqui, é da gente!">
+        <g transform="skewX(-10)">
+          <path pathLength="1" style="--a:0.0000;--d:0.3177" d="M -6 -14 C -14 6 8 8 16 -14 C 26 -42 30 -74 36 -100 C 38 -70 38 -34 40 -8 C 50 -36 62 -76 74 -100 C 74 -68 72 -34 77 -10 C 86 -38 98 -74 110 -98 C 108 -66 96 -14 108 -3 C 114 2 121 -4 126 -10 C 134 -24 146 -46 166 -44 C 156 -56 136 -40 136 -20 C 136 4 156 0 166 -34 L 168 -48 C 166 -32 158 -2 170 -1 C 176 -1 179 -6 182 -10 C 190 -28 204 -50 217 -49 C 225 -48 224 -39 218 -40 C 214 -52 191 -40 191 -20 C 191 -5 199 0 208 0 C 216 0 222 -4 228 -10 C 236 -24 248 -46 268 -44 C 258 -56 238 -40 238 -20 C 238 4 258 0 268 -34 L 270 -48 C 268 -32 260 -2 272 -1 C 278 -1 281 -6 284 -10 C 292 -20 300 -38 304 -50 L 290 44 L 301 -26 C 306 -46 330 -58 331 -34 C 332 -12 314 6 299 -4 C 312 6 328 -2 338 -10 C 346 -24 358 -46 378 -44 C 368 -56 348 -40 348 -20 C 348 4 368 0 378 -34 L 380 -48 C 378 -32 370 -2 382 -1 C 388 -1 391 -6 394 -10"/>
+          <path pathLength="1" style="--a:0.3177;--d:0.0058" d="M 368 -62 L 384 -80"/>
+          <path pathLength="1" style="--a:0.3235;--d:0.0249" d="M 428 -10 C 442 -13 462 -25 462 -40 C 462 -52 449 -51 443 -39 C 436 -25 435 0 452 0 C 460 0 466 -4 472 -10"/>
+          <path pathLength="1" style="--a:0.3484;--d:0.0058" d="M 452 -64 L 468 -82"/>
+          <path pathLength="1" style="--a:0.3542;--d:0.2123" d="M 506 -10 C 514 -24 526 -46 546 -44 C 536 -56 516 -40 516 -20 C 516 4 536 0 546 -34 L 560 -104 C 554 -70 538 -2 550 -1 C 556 -1 559 -6 562 -10 C 570 -24 582 -46 602 -44 C 592 -56 572 -40 572 -20 C 572 4 592 0 602 -34 L 604 -48 C 602 -32 594 -2 606 -1 C 612 -1 615 -6 618 -10 C 626 -24 638 -46 658 -44 C 648 -56 628 -40 628 -20 C 628 4 648 0 658 -34 L 660 -48 L 649 38 C 650 52 662 40 656 24 C 654 14 664 -2 674 -10 C 680 -20 686 -38 689 -48 C 686 -30 677 -1 692 -1 C 702 -1 710 -24 715 -48 C 712 -30 706 -2 718 -1 C 724 -1 727 -6 730 -10 C 736 -20 742 -38 746 -48 C 743 -30 735 -1 748 -1 C 754 -1 758 -6 762 -10"/>
+          <path pathLength="1" style="--a:0.5665;--d:0.0058" d="M 752 -65 L 753 -67"/>
+          <path pathLength="1" style="--a:0.5722;--d:0.0058" d="M 771 -3 C 774 4 769 13 762 18"/>
+          <path pathLength="1" style="--a:0.5780;--d:0.0249" d="M 130 160 C 144 157 164 145 164 130 C 164 118 151 119 145 131 C 138 145 137 170 154 170 C 162 170 168 166 174 160"/>
+          <path pathLength="1" style="--a:0.6029;--d:0.0058" d="M 154 106 L 170 88"/>
+          <path pathLength="1" style="--a:0.6087;--d:0.1011" d="M 208 160 C 216 146 228 124 248 126 C 238 114 218 130 218 150 C 218 174 238 170 248 136 L 262 66 C 256 100 240 168 252 169 C 258 169 261 164 264 160 C 272 146 284 124 304 126 C 294 114 274 130 274 150 C 274 174 294 170 304 136 L 306 122 C 304 138 296 168 308 169 C 314 169 317 164 320 160"/>
+          <path pathLength="1" style="--a:0.7098;--d:0.1806" d="M 354 160 C 362 146 374 124 394 126 C 384 114 364 130 364 150 C 364 174 384 170 394 136 L 396 122 C 392 152 388 192 375 210 C 364 222 357 206 372 194 C 384 184 400 174 410 160 C 424 157 444 145 444 130 C 444 118 431 119 425 131 C 418 145 417 170 434 170 C 442 170 448 166 454 160 C 461 148 468 130 472 120 L 463 170 C 470 142 482 120 492 122 C 504 124 482 169 498 169 C 504 169 507 164 510 160 C 520 142 532 108 540 80 C 534 108 517 169 532 169 C 538 169 544 164 548 160 C 562 157 582 145 582 130 C 582 118 569 119 563 131 C 556 145 555 170 572 170 C 580 170 586 166 592 160"/>
+          <path pathLength="1" style="--a:0.8904;--d:0.0058" d="M 519 110 L 550 107"/>
+          <path pathLength="1" style="--a:0.8962;--d:0.0117" d="M 616 74 L 603 142"/>
+          <path pathLength="1" style="--a:0.9079;--d:0.0058" d="M 598 167 L 599 165"/>
+          <path pathLength="1" style="--a:0.9137;--d:0.0863" d="M 150 236 C 302.2 216 499 212 658 200"/>
+        </g>
+      </svg>
     </div>
   </article>
 
@@ -318,17 +358,19 @@
   <p>Macapá é daqui. É da gente. · <a href="loja.html">ver a loja em 3D</a></p>
 </footer>
 
-<script src="granja/granja.js?v=7"></script>
+<script src="granja/granja.js?v=8"></script>
+<script type="module" src="granja/adesivos.js"></script>
 <script src="granja/loja.js?v=6"></script>
 <script src="granja/ovos.js?v=2"></script>
-<script type="module" src="granja/bandeja3d.js?v=5"></script>
-<script type="module" src="granja/menu3d.js?v=3"></script>
-<script type="module" src="granja/jumbo3d.js?v=2"></script>
-<script src="granja/aquarela.js?v=6"></script>
+<script type="module" src="granja/bandeja3d.js?v=10"></script>
+<script type="module" src="granja/menu3d.js?v=4"></script>
+<script type="module" src="granja/jumbo3d.js?v=3"></script>
+<script src="granja/aquarela.js?v=7"></script>
 <script src="granja/nutri.js?v=2"></script>
-<script src="granja/usos.js?v=1"></script>
-<script type="module" src="granja/usos3d.js?v=8"></script>
+<script src="granja/usos.js?v=3"></script>
+<script type="module" src="granja/usos3d.js?v=10"></script>
 <script type="module" src="granja/frango3d.js?v=24"></script>
-<script type="module" src="granja/ovos3d.js"></script>
+<script type="module" src="granja/ovos3d.js?v=2"></script>
+<script src="granja/assina.js?v=1"></script>
 </body>
 </html>

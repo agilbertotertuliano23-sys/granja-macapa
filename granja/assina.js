@@ -1,0 +1,1 @@
+(()=>{const e=document.querySelector(".cap--frango .cap__pin");e&&new IntersectionObserver(([s])=>{s.intersectionRatio>=.6?e.classList.add("assinando"):s.isIntersecting||e.classList.remove("assinando")},{threshold:[0,.6]}).observe(e)})();

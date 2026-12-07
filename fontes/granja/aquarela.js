@@ -8,6 +8,17 @@
   const legs = [...sec.querySelectorAll('.aq__leg')];
   const pontos = [...sec.querySelectorAll('.aq__ponto')];
   if (!videos.length) return;
+  const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)');
+  const legendas = legs.map(el => {
+    const frase = el.querySelector('span');
+    const palavras = frase.textContent.trim().split(/\s+/).map(texto => {
+      const palavra = document.createElement('i');
+      palavra.textContent = texto;
+      return palavra;
+    });
+    frase.replaceChildren(...palavras.flatMap((palavra, i) => i ? [' ', palavra] : [palavra]));
+    return { de: Number(el.dataset.de), ate: Number(el.dataset.ate), palavras };
+  });
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const inicio = [], dur = [];
@@ -45,16 +56,32 @@
     if (Math.abs(v.currentTime - t) > 1 / 48) v.currentTime = t;
   }
 
-  function mostrarBeat(i) {
-    if (i === beatAtivo) return;
-    beatAtivo = i;
-    legs.forEach((l, k) => l.classList.toggle('on', k === i));
-    pontos.forEach((d, k) => d.classList.toggle('on', k === i));
+  let destaque = null;
+  function mostrarLegenda(tempo) {
+    const indice = legendas.findIndex(l => tempo < l.ate);
+    const i = indice < 0 ? legendas.length - 1 : indice;
+    if (i < 0) return;
+    if (i !== beatAtivo) {
+      beatAtivo = i;
+      legs.forEach((l, k) => {
+        l.classList.toggle('on', k === i);
+        l.setAttribute('aria-hidden', String(k !== i));
+      });
+      pontos.forEach((d, k) => d.classList.toggle('on', k === i));
+    }
+    const { de, ate, palavras } = legendas[i];
+    const fracao = clamp((tempo - de) / (ate - de));
+    const proxima = movimentoReduzido.matches ? null : palavras[Math.min(palavras.length - 1, Math.floor(fracao * palavras.length))];
+    if (proxima !== destaque) {
+      destaque?.classList.remove('acesa');
+      proxima?.classList.add('acesa');
+      destaque = proxima;
+    }
   }
 
   function passo() {
     if (!dentro) { rodando = false; return; }
-    atual += (alvo - atual) * 0.14;                       // o vídeo persegue a rolagem em vez de pular junto com ela
+    atual += (alvo - atual) * (movimentoReduzido.matches ? 1 : 0.14);
     if (Math.abs(alvo - atual) < 0.0003) atual = alvo;
     const t = atual * total;
 
@@ -71,9 +98,9 @@
       else if (k === ativo + 1) buscar(v, 0);
     });
 
-    let b = legs.findIndex((l) => t >= parseFloat(l.dataset.de) && t < parseFloat(l.dataset.ate));
-    if (b < 0) b = beatAtivo < 0 ? 0 : beatAtivo;
-    mostrarBeat(b);
+    const video = videos[ativo];
+    const quadroVisivel = video.readyState >= 2 && !video.error;
+    mostrarLegenda(quadroVisivel ? inicio[ativo] + (tempoExibido.get(video) ?? video.currentTime) : t);
     requestAnimationFrame(passo);
   }
 
@@ -82,7 +109,15 @@
     rodando = true; medir(); requestAnimationFrame(passo);
   }
 
-  videos.forEach((v) => { v.muted = true; v.pause(); });
+  const tempoExibido = new Map();
+  videos.forEach(v => {
+    v.muted = true;
+    v.pause();
+    // O vídeo fica pausado. Cada seek concluído fornece o tempo do quadro decodificado.
+    for (const evento of ['loadeddata', 'seeked']) {
+      v.addEventListener(evento, () => tempoExibido.set(v, v.currentTime));
+    }
+  });
   new IntersectionObserver((e) => { if (e[0].isIntersecting) garantir(); }, { rootMargin: '100% 0px' }).observe(sec);
   new IntersectionObserver((e) => { dentro = e[0].isIntersecting; if (dentro) ligar(); }).observe(sec);
   medir();

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { rng } from './estilo.js';
 
-export const FONTE = '"Nunito", "Trebuchet MS", sans-serif';
+export const FONTE = '"Outfit", system-ui, sans-serif';
 export const SERIFA = '"Fraunces", Georgia, serif';
 
 function tela(w, h, desenhar) {

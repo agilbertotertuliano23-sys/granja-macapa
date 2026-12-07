@@ -7,7 +7,7 @@
   --tinta: #24332e;
   --linha: rgba(31, 111, 102, 0.22);
   --serifa: "Fraunces", Georgia, serif;
-  --sans: "Nunito", "Trebuchet MS", sans-serif;
+  --sans: "Outfit", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
