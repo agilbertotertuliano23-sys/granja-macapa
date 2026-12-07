@@ -18,7 +18,8 @@
     const p = clamp(-r.top / Math.max(1, r.height - palco.offsetHeight));
     const suave = n => n * n * (3 - 2 * n);
     const aproximacao = suave(clamp((p - 0.15) / 0.73));
-    letras.style.setProperty('--k', clamp((innerHeight - r.top) / r.height).toFixed(4));
+    // --k vai de 0 (o título entra na tela) a 1 (começa a aumentar): a foto corre dentro das letras nesse trecho
+    letras.style.setProperty('--k', clamp((innerHeight - r.top) / (innerHeight + 0.15 * (r.height - palco.offsetHeight))).toFixed(4));
     passagem.style.setProperty('--zoom', (1 + 7 * aproximacao * aproximacao).toFixed(4));
     const apoio = 1 - suave(clamp((p - 0.12) / 0.22));
     passagem.style.setProperty('--apoio', apoio.toFixed(4));
