@@ -751,3 +751,15 @@ html { scroll-behavior: auto; }
   .aquarela .aq__cab .script { font-size: 30px; }
   .aquarela .aq__legendas { top: calc(17svh + min(100vw, 52svh) + 1.5svh); bottom: auto; place-items: start center; }
 }
+
+/* abertura no celular: a seção "nossa cultura" sobe e a legenda passa por cima da base da cartela, sem vão */
+@media (max-width: 820px) and (orientation: portrait) {
+  #usos { margin-top: -40svh; }
+}
+
+/* demonstração dos ovos no celular: legendas mais para cima, perto da cartela */
+@media (max-width: 820px) and (orientation: portrait) {
+  .usos__ovos .usos__desc { bottom: 22svh; }
+  .usos__ovos .usos__leg--c { bottom: 30svh; }
+  .usos__ovos .usos__leg--e { bottom: 17svh; }
+}
