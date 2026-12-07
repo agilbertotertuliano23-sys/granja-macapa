@@ -6,8 +6,8 @@
   if (mesa) {
     new MutationObserver(() => {
       const foto = Number(passagem.style.getPropertyValue('--foto'));
-      if (foto >= 0.45) mesa.classList.add('assinando');
-      else if (foto < 0.2) mesa.classList.remove('assinando'); // fechou: escreve de novo na volta
+      if (foto >= 0.92) mesa.classList.add('assinando');
+      else if (foto < 0.6) mesa.classList.remove('assinando'); // fechou: escreve de novo na volta
     }).observe(passagem, { attributes: true, attributeFilter: ['style'] });
   }
 
