@@ -48,14 +48,15 @@ a{color:inherit}
 }
 .adesivo-ativo img { opacity: 0; }
 .adesivo-ativo canvas { visibility: visible; }
-.salada__texto { max-width: 32rem; }
+/* título e parágrafos na mesma coluna, com as duas bordas alinhadas */
+.salada__texto { width: 100%; max-width: 32rem; justify-self: center; container-type: inline-size; }
 .salada__texto h2 {
-  margin-bottom: clamp(28px, 3.7vw, 54px);
-  font: 400 clamp(36px, 4.9vw, 74px)/1.02 var(--disp);
+  margin-bottom: clamp(24px, 3vw, 40px);
+  font: 400 12.94cqw/1.08 var(--disp);
   letter-spacing: -.048em;
-  text-wrap: balance;
+  white-space: nowrap;
 }
-.salada__texto p { max-width: 43ch; color: #c5cec6; font: 500 1.03rem/1.6 var(--sans); }
+.salada__texto p { color: #c5cec6; font: 500 1.03rem/1.6 var(--sans); }
 .salada__texto p + p { margin-top: 1.2rem; }
 @media (max-width: 720px) {
   .salada__miolo { grid-template-columns: 1fr; gap: 32px; padding-block: 52px 64px; }
@@ -651,7 +652,7 @@ body:not(.pronto) .hero__titulo .linha>span,body:not(.pronto) .hero__rabisco pat
 .mesa{position:relative}
 
 /* Apresentação "Olá, somos a Macapá" */
-.salada__texto p { text-align: justify; hyphens: auto; }
+.salada__texto p { text-align: justify; hyphens: manual; }
 
 /* Onde estamos: legendas à esquerda, mapa à direita */
 .estados { background: var(--gema); color: var(--petroleo-esc); scroll-margin-top: 64px; }
